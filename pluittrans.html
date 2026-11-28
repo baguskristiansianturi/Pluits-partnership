@@ -815,6 +815,7 @@ button,input,select,textarea{font:inherit;max-width:100%}
 }
 .app-shell.booking-active .booking-screen .content{display:block!important}
 .app-shell.booking-active .booking-screen .content .sheet-drag-handle{position:relative!important;z-index:30!important}
+.app-shell.booking-active .sheet-drag-handle{height:38px!important;min-height:38px!important;touch-action:none!important;cursor:grab;position:relative!important;z-index:50!important}
 @media(max-width:600px){
  .app-shell.booking-active .booking-screen{bottom:calc(62px + env(safe-area-inset-bottom))!important}
  .app-shell.booking-active.sheet-collapsed .booking-screen .content{max-height:86px!important;min-height:86px!important}
@@ -973,7 +974,7 @@ body.keyboard-open .bottom-nav{display:none!important}
   background:rgba(255,255,255,.985)!important;box-shadow:0 -9px 34px rgba(20,55,48,.16)!important;
   -webkit-overflow-scrolling:touch!important;
  }
- .status-sheet-handle{display:flex!important;align-items:center;justify-content:center;height:24px;margin:-3px auto 7px;touch-action:none;cursor:grab;user-select:none}
+ .status-sheet-handle{display:flex!important;align-items:center;justify-content:center;height:38px;min-height:38px;margin:-5px auto 5px;touch-action:none!important;cursor:grab;user-select:none;position:relative;z-index:20}
  .status-sheet-handle span{width:42px;height:5px;border-radius:9px;background:#c6d5cf;display:block}
  .app-shell.status-active .status-screen.show .status-top{margin:0 0 8px!important}
  .app-shell.status-active .status-screen.show .status-eta-strip{position:relative!important;top:auto!important;margin:0 0 10px!important}
@@ -989,7 +990,7 @@ body.keyboard-open .bottom-nav{display:none!important}
  .app-shell.status-active .appbar{position:absolute!important;top:0;left:0;right:0;z-index:40!important}
  .app-shell.status-active .map-area{position:absolute!important;top:57px!important;left:0;right:0;bottom:62px!important;height:auto!important;min-height:0!important;max-height:none!important;z-index:1!important}
  .app-shell.status-active .status-screen.show{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;bottom:62px!important;top:auto!important;width:min(560px,100%)!important;max-height:62vh!important;overflow-y:auto!important;z-index:35!important;border-radius:22px 22px 0 0!important;background:#fff!important;box-shadow:0 -8px 30px #173b3520!important}
- .status-sheet-handle{display:flex;align-items:center;justify-content:center;height:24px;touch-action:none;cursor:grab}
+ .status-sheet-handle{display:flex;align-items:center;justify-content:center;height:38px;min-height:38px;touch-action:none!important;cursor:grab;position:relative;z-index:20}
  .status-sheet-handle span{width:42px;height:5px;border-radius:9px;background:#c6d5cf;display:block}
  .app-shell.status-active.status-sheet-collapsed .status-screen.show{height:116px!important;overflow:hidden!important}
  .app-shell.status-active.status-sheet-collapsed .status-screen.show #searchStage,
@@ -1123,7 +1124,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
 function formatPlace(p){const name=p.name||p.street||p.locality||p.city||'Lokasi terpilih';const parts=[p.housenumber&&p.street?p.housenumber+' '+p.street:p.street,p.district||p.suburb,p.city||p.town||p.county,p.state,p.country].filter((v,i,a)=>v&&v!==name&&a.indexOf(v)===i);return name+(parts.length?' · '+parts.slice(0,4).join(', '):'')}
 function setSub(field,text){$(field+'Sub').textContent=text}
-function updateSaveUI(field){const button=$(field+'Save');button.classList.toggle('saved',!!coords[field]);button.innerHTML='<span aria-hidden="true">'+(coords[field]?'✓':'⌖')+'</span>';button.title=coords[field]?'Titik lokasi sudah tersimpan. Ketuk untuk menggeser pin':'Pilih titik pada peta';button.setAttribute('aria-label',coords[field]?'Geser titik lokasi':'Pilih titik lokasi')}
+function updateSaveUI(field){const button=$(field+'Save');button.classList.toggle('saved',!!coords[field]);button.innerHTML='<span aria-hidden="true">⌖</span>';button.title=coords[field]?'Lokasi tersimpan otomatis. Ketuk untuk mengatur ulang pin':'Atur titik lokasi pada peta';button.setAttribute('aria-label',coords[field]?'Atur ulang titik lokasi':'Atur titik lokasi pada peta')}
 function clearFare(){routeKm=0;routeDuration=0;routeGeometry=null;clearRouteLayer();['fareNmax','fareScoopy','fareCar','fareXL'].forEach(id=>{$(id).textContent='—';$(id).classList.add('pending')});$('priceSummary').classList.remove('show');$('routeReady').classList.remove('show');$('continueVehicle').disabled=true;$('findDriver').disabled=true}
 function clearRouteLayer(){if(!map||!map.getSource('trip-route'))return;map.getSource('trip-route').setData({type:'FeatureCollection',features:[]})}
 function drawLine(id,coordsLine,color,width){if(!map||!map.isStyleLoaded())return;const data={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:coordsLine}};if(map.getSource(id))map.getSource(id).setData(data);else{map.addSource(id,{type:'geojson',data});map.addLayer({id:id+'-line',type:'line',source:id,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':color,'line-width':width,'line-opacity':.8}})}}
@@ -1207,7 +1208,7 @@ function renderSuggestions(features,message){
  box.classList.add('show');
  box.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{const f=lastResults[Number(button.dataset.index)],p=f.properties||{},[lng,lat]=f.geometry.coordinates;const label=formatPlace(p);setPoint(activeField,{lat,lng},label,'Alamat ditemukan · tersimpan otomatis');$('suggestions').classList.remove('show');bookingScreen.classList.remove('search-active');document.querySelector('.app').classList.remove('keyboard-open');$(activeField).blur();$('mapHint').classList.remove('show');document.querySelectorAll('.map-tag').forEach(x=>x.classList.remove('active'));syncMapBounds()}));
 }
-function bindInput(field){$(field).addEventListener('focus',()=>{activeField=field;bookingScreen.classList.add('search-active');document.querySelector('.app').classList.add('keyboard-open')});$(field).addEventListener('blur',()=>{setTimeout(()=>{if(!document.activeElement.closest||!document.activeElement.closest('.suggestions')){if(!$('suggestions').matches(':hover')){bookingScreen.classList.remove('search-active');document.querySelector('.app').classList.remove('keyboard-open')}}},260)});$(field).addEventListener('input',e=>{activeField=field;bookingScreen.classList.add('search-active');const q=e.target.value.trim();coords[field]=null;saved[field]=false;if(markers[field]){markers[field].remove();markers[field]=null}updateSaveUI(field);setSub(field,'Pilih hasil pencarian untuk menyimpan lokasi otomatis');clearFare();clearTimeout(searchTimer);if(q.length<2){$('suggestions').classList.remove('show');return}searchTimer=setTimeout(()=>searchPlaces(q),350)})}
+function bindInput(field){$(field).addEventListener('focus',()=>{activeField=field;bookingScreen.classList.add('search-active');document.querySelector('.app').classList.add('keyboard-open')});$(field).addEventListener('blur',()=>{setTimeout(()=>{if(!document.activeElement.closest||!document.activeElement.closest('.suggestions')){if(!$('suggestions').matches(':hover')){bookingScreen.classList.remove('search-active');document.querySelector('.app').classList.remove('keyboard-open')}}},260)});$(field).addEventListener('input',e=>{activeField=field;lastResults=[];bookingScreen.classList.add('search-active');const q=e.target.value.trim();coords[field]=null;saved[field]=false;if(markers[field]){markers[field].remove();markers[field]=null}updateSaveUI(field);setSub(field,'Pilih hasil tempat — lokasi langsung tersimpan');clearFare();clearTimeout(searchTimer);if(q.length<2){$('suggestions').classList.remove('show');return}searchTimer=setTimeout(()=>searchPlaces(q),350)});$(field).addEventListener('keydown',e=>{if(e.key==='Enter'){const first=$('suggestions').querySelector('.suggestion');if(first){e.preventDefault();first.click()}}})}
 bindInput('pickup');bindInput('destination');
 // Ukur ruang layar yang tersisa ketika keyboard Android tampil.
 (function(){
@@ -1218,14 +1219,15 @@ bindInput('pickup');bindInput('destination');
 })();
 // Handle panel dapat ditarik untuk memperbesar atau mengecilkan bottom sheet.
 (function(){
- const handle=$('sheetDragHandle'),app=document.querySelector('.app');if(!handle)return;
- let y0=0,y1=0,drag=false,suppressClick=false;
- function finish(){if(!drag)return;drag=false;const d=y1-y0;if(Math.abs(d)>26){suppressClick=true;app.classList.toggle('sheet-expanded',d<0);app.classList.toggle('sheet-collapsed',d>0)}}
- handle.addEventListener('pointerdown',e=>{if(app.classList.contains('keyboard-open'))return;drag=true;y0=y1=e.clientY;handle.setPointerCapture(e.pointerId)});
- handle.addEventListener('pointermove',e=>{if(drag)y1=e.clientY});
+ const handle=$('sheetDragHandle'),app=document.querySelector('.app-shell');if(!handle||!app)return;
+ let y0=0,y1=0,drag=false,moved=false;
+ const setState=expanded=>{app.classList.toggle('sheet-expanded',expanded);app.classList.toggle('sheet-collapsed',!expanded);setTimeout(()=>{if(map){map.resize();map.triggerRepaint()}},100)};
+ handle.addEventListener('pointerdown',e=>{if(app.classList.contains('keyboard-open'))return;drag=true;moved=false;y0=y1=e.clientY;try{handle.setPointerCapture(e.pointerId)}catch(_){};});
+ handle.addEventListener('pointermove',e=>{if(drag){y1=e.clientY;if(Math.abs(y1-y0)>8)moved=true}});
+ const finish=()=>{if(!drag)return;drag=false;const delta=y1-y0;if(moved&&Math.abs(delta)>18)setState(delta<0);};
  handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
- handle.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return}if(app.classList.contains('keyboard-open'))return;const expanded=app.classList.contains('sheet-expanded');app.classList.toggle('sheet-expanded',!expanded);app.classList.toggle('sheet-collapsed',expanded)});
- handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handle.click()}});
+ handle.addEventListener('click',()=>{if(moved){moved=false;return}if(app.classList.contains('keyboard-open'))return;setState(!app.classList.contains('sheet-expanded'))});
+ handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setState(!app.classList.contains('sheet-expanded'))}});
 })();
 document.querySelectorAll('.map-tag').forEach(b=>b.addEventListener('click',()=>activateMap(b.dataset.mapFor)));
 $('toggleTripMap').addEventListener('click',()=>{const show=mapArea.style.display==='none';mapArea.style.display=show?'block':'none';$('toggleTripMap').querySelector('span').textContent=show?'Sembunyikan peta':'Lihat peta';$('toggleTripMap').setAttribute('aria-expanded',String(show));if(show){map && map.resize();setTimeout(()=>map && map.resize(),120)}});
@@ -1621,13 +1623,14 @@ if(homePrompt){setInterval(()=>{homePrompt.style.opacity="0";setTimeout(()=>{hom
 
 (function(){
  const handle=$('statusSheetHandle'),app=document.querySelector('.app-shell');if(!handle||!app)return;
- let y0=0,y1=0,drag=false,suppress=false;
- const finish=()=>{if(!drag)return;drag=false;const delta=y1-y0;if(Math.abs(delta)>28){suppress=true;app.classList.toggle('status-sheet-expanded',delta<0);app.classList.toggle('status-sheet-collapsed',delta>0);setTimeout(()=>map&&map.resize(),80)}};
- handle.addEventListener('pointerdown',e=>{drag=true;y0=y1=e.clientY;handle.setPointerCapture(e.pointerId)});
- handle.addEventListener('pointermove',e=>{if(drag)y1=e.clientY});
+ let y0=0,y1=0,drag=false,moved=false;
+ const setState=expanded=>{app.classList.toggle('status-sheet-expanded',expanded);app.classList.toggle('status-sheet-collapsed',!expanded);setTimeout(()=>{if(map){map.resize();map.triggerRepaint()}},100)};
+ handle.addEventListener('pointerdown',e=>{drag=true;moved=false;y0=y1=e.clientY;try{handle.setPointerCapture(e.pointerId)}catch(_){};});
+ handle.addEventListener('pointermove',e=>{if(drag){y1=e.clientY;if(Math.abs(y1-y0)>8)moved=true}});
+ const finish=()=>{if(!drag)return;drag=false;const delta=y1-y0;if(moved&&Math.abs(delta)>18)setState(delta<0)};
  handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
- handle.addEventListener('click',()=>{if(suppress){suppress=false;return}const collapsed=app.classList.contains('status-sheet-collapsed');app.classList.toggle('status-sheet-collapsed',!collapsed);app.classList.toggle('status-sheet-expanded',collapsed);setTimeout(()=>map&&map.resize(),80)});
- handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handle.click()}});
+ handle.addEventListener('click',()=>{if(moved){moved=false;return}setState(!app.classList.contains('status-sheet-expanded'))});
+ handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setState(!app.classList.contains('status-sheet-expanded'))}});
 })();
 mapRequested=true;updateSaveUI('pickup');updateSaveUI('destination');clearFare();restoreRoute();
 </script>
