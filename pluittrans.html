@@ -1201,7 +1201,7 @@ if(now-lastUi>350){lastUi=now;$('driverEta').textContent=eta;$('driverDistance')
 if(now-lastCamera>1400){lastCamera=now;map.easeTo({center:pt,zoom:16.2,bearing:0,pitch:0,duration:1100,essential:true})}
 if(elapsed>=1){
 tripState='completed';$('statusEyebrow').textContent='Perjalanan selesai';$('statusEtaLabel').textContent='Status perjalanan';$('statusEtaMessage').textContent='Anda sudah tiba di tujuan';$('statusEtaValue').textContent='Tiba';$('driverMotionTitle').textContent='Anda sudah tiba';$('driverMotionCopy').textContent='Terima kasih telah menggunakan PLUITS Trans.';$('driverStatusTitle').textContent='Sampai di tujuan';$('driverStatusCopy').textContent='Perjalanan selesai. Berikan penilaian untuk pengalamanmu.';$('mapCaption').textContent='Sudah tiba di tujuan';$('mapEtaValue').textContent='Tiba';
-if(activeTripRecord){activeTripRecord.status='Selesai · menunggu ulasan';if(!localOrders.includes(activeTripRecord))localOrders.unshift(activeTripRecord);}
+if(activeTripRecord){activeTripRecord.status='Selesai · menunggu ulasan';if(!localOrders.some(o=>o.id===activeTripRecord.id))localOrders.unshift(activeTripRecord);persistLocalOrders();}
 $('tripReview').style.display='block';$('tripReview').scrollIntoView({behavior:'smooth',block:'nearest'});
 map.easeTo({center:[coords.destination.lng,coords.destination.lat],zoom:17,bearing:0,pitch:0,duration:800});
 notify('Perjalanan selesai. Yuk, beri penilaian untuk pengemudi.');return;
@@ -1230,7 +1230,7 @@ const star=e.target.closest('[data-rating]');if(star){reviewRating=Number(star.d
 const tag=e.target.closest('[data-review-tag]');if(tag){const value=tag.dataset.reviewTag;if(reviewTags.has(value)){reviewTags.delete(value);tag.classList.remove('active')}else{reviewTags.add(value);tag.classList.add('active')}return}
 if(e.target.closest('#submitTripReview')){
 if(!reviewRating){notify('Pilih penilaian bintang terlebih dahulu');return}
-if(activeTripRecord){activeTripRecord.review={rating:reviewRating,tags:[...reviewTags],comment:$('reviewText').value.trim(),submittedAt:new Date().toISOString()};activeTripRecord.status='Selesai';}
+if(activeTripRecord){activeTripRecord.review={rating:reviewRating,tags:[...reviewTags],comment:$('reviewText').value.trim(),submittedAt:new Date().toISOString()};activeTripRecord.status='Selesai';persistLocalOrders();}
 $('tripReview').innerHTML='<div class="review-thanks"><span>✓</span><b>Terima kasih atas ulasanmu</b><p>Penilaianmu sudah dicatat pada riwayat perjalanan di perangkat ini.</p><button class="primary" data-nav="trips">Lihat riwayat perjalanan</button><button class="secondary" data-nav="home">Kembali ke beranda</button></div>';
 notify('Ulasan berhasil disimpan pada riwayat lokal.');return;
 }
@@ -1242,7 +1242,8 @@ $('help').addEventListener('click',()=>notify('Bantuan PLUITS Trans akan tersedi
 document.addEventListener('click',e=>{if(!e.target.closest('.locations')&&!e.target.closest('.suggestions')){$('suggestions').classList.remove('show');bookingScreen.classList.remove('search-active');if(!['pickup','destination'].includes(document.activeElement.id))document.querySelector('.app').classList.remove('keyboard-open')}});
 
 const navPanel=$('navPanel'),homeScreen=$('homeScreen'),bookingScreen=$('bookingScreen'),mapArea=document.querySelector('.map-area');
-let activePage='home',cartItems=[],localOrders=[];
+let activePage='home',cartItems=[],localOrders=(()=>{try{const rows=JSON.parse(localStorage.getItem('pluits-trans-orders')||'[]');return Array.isArray(rows)?rows:[]}catch(e){return []}})();
+function persistLocalOrders(){try{localStorage.setItem('pluits-trans-orders',JSON.stringify(localOrders))}catch(e){console.warn('Riwayat lokal tidak dapat disimpan',e)}}
 const serviceMeta={
  ride:['Motor','Perjalanan motor yang praktis','🛵'],car:['Mobil','Perjalanan nyaman bersama','🚘'],food:['Makanan','Pilih makanan dari restoran','🍜'],coffee:['Kopi & minuman','Kopi, teh, dan camilan','☕'],courier:['Kurir','Kirim barang ke tujuan','📦'],parcel:['Antar barang','Paket dan barang personal','🛍️'],groceries:['Belanja harian','Kebutuhan rumah dan groceries','🧺'],tickets:['Tiket & aktivitas','Temukan pengalaman dan tiket','🎟️'],travel:['Jelajahi perjalanan','Transportasi, tiket, dan akomodasi','🧭']
 };
