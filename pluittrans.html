@@ -782,6 +782,45 @@ button,input,select,textarea{font:inherit;max-width:100%}
   .app-shell.status-active .status-screen.show{flex:1 1 0!important;min-height:0!important;height:0!important;overflow-y:auto!important;padding-bottom:30px!important}
 }
 
+
+/* Refined draggable booking sheet: compact dock, full map reveal, no stranded sticky CTA. */
+.app-shell.booking-active .map-area{
+ top:56px!important;bottom:0!important;z-index:2!important;
+ transition:bottom .28s cubic-bezier(.2,.75,.25,1)!important;
+}
+.app-shell.booking-active .booking-screen{
+ top:56px!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;
+ align-items:flex-end!important;overflow:hidden!important;
+}
+.app-shell.booking-active .booking-screen .content{
+ max-height:min(76dvh,680px)!important;
+ transition:max-height .28s cubic-bezier(.2,.75,.25,1),transform .28s cubic-bezier(.2,.75,.25,1)!important;
+ padding-bottom:calc(14px + env(safe-area-inset-bottom))!important;
+}
+.app-shell.booking-active.sheet-collapsed .booking-screen .content{
+ max-height:94px!important;min-height:94px!important;overflow:hidden!important;
+ padding-top:7px!important;padding-bottom:8px!important;
+}
+.app-shell.booking-active.sheet-collapsed .booking-screen .content .primary,
+.app-shell.booking-active.sheet-collapsed .booking-screen .content #routeReady,
+.app-shell.booking-active.sheet-collapsed .booking-screen .content .booking-step:not(.active){
+ display:none!important;
+}
+.app-shell.booking-active.sheet-collapsed .booking-screen .content .sheet-drag-handle{margin:0 auto 5px!important}
+.app-shell.booking-active.sheet-expanded .booking-screen .content{max-height:88dvh!important}
+.app-shell.booking-active.sheet-collapsed .map-area{bottom:0!important}
+.app-shell.booking-active.sheet-expanded .map-area{bottom:0!important}
+.app-shell.booking-active .booking-screen .content .primary{
+ position:relative!important;bottom:auto!important;flex:0 0 auto!important;
+}
+.app-shell.booking-active .booking-screen .content{display:block!important}
+.app-shell.booking-active .booking-screen .content .sheet-drag-handle{position:relative!important;z-index:30!important}
+@media(max-width:600px){
+ .app-shell.booking-active .booking-screen{bottom:calc(62px + env(safe-area-inset-bottom))!important}
+ .app-shell.booking-active.sheet-collapsed .booking-screen .content{max-height:86px!important;min-height:86px!important}
+ .app-shell.booking-active.sheet-collapsed .booking-screen .content .primary{display:none!important}
+}
+
 </style>
 <style>
 
