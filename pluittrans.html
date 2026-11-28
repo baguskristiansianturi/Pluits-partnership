@@ -1408,7 +1408,7 @@ const src=map.getSource('ride-route-progress');if(src)src.setData({type:'Feature
 const left=Math.max(0,metrics.total-distance),eta=formatEta(duration*(1-elapsed)/1000);
 $('statusEtaValue').textContent=eta;
 if(now-lastUi>350){lastUi=now;$('driverEta').textContent=eta;$('driverDistance').textContent=left<1000?Math.round(left/10)*10+' m':(left/1000).toFixed(1)+' km';$('statusEtaMessage').textContent='Menuju '+$('destination').value.trim();$('driverMotionTitle').textContent='Dalam perjalanan';$('driverStatusTitle').textContent='Perjalanan berlangsung';}
-if(now-lastCamera>1400){lastCamera=now;map.easeTo({center:pt,zoom:16.2,bearing:0,pitch:0,duration:1100,essential:true})}
+if(now-lastCamera>2400){lastCamera=now;if(!cameraUserInteracting)frameRemainingRoute(path,metrics,distance)}
 if(elapsed>=1){
 tripState='completed';$('statusEyebrow').textContent='Perjalanan selesai';$('statusEtaLabel').textContent='Status perjalanan';$('statusEtaMessage').textContent='Anda sudah tiba di tujuan';$('statusEtaValue').textContent='Tiba';$('driverMotionTitle').textContent='Anda sudah tiba';$('driverMotionCopy').textContent='Terima kasih telah menggunakan PLUITS Trans.';$('driverStatusTitle').textContent='Sampai di tujuan';$('driverStatusCopy').textContent='Perjalanan selesai. Berikan penilaian untuk pengalamanmu.';$('mapCaption').textContent='Sudah tiba di tujuan';$('mapEtaValue').textContent='Tiba';
 if(activeTripRecord){activeTripRecord.status='Selesai · menunggu ulasan';if(!localOrders.some(o=>o.id===activeTripRecord.id))localOrders.unshift(activeTripRecord);persistLocalOrders();}
