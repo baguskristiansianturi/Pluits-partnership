@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="index,follow">
 <title>PLUITS Trans — Beranda</title>
 <meta name="description" content="PLUITS Trans — prototipe layanan transportasi dan pengantaran dengan pencarian lokasi, peta, rute, dan alur pemesanan.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.19.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
 <style>
 :root{--teal:#079b8e;--teal2:#087e76;--ink:#172f36;--muted:#75858a;--line:#e7edeb;--bg:#f5f8f7;--soft:#edf8f6;--orange:#ee9848;--shadow:0 12px 35px #183b3512}
 *{box-sizing:border-box}button,input{font:inherit}button{cursor:pointer}
@@ -322,12 +322,9 @@ html,body{
 @media(min-width:480px){.story-card{flex-basis:78%;height:230px}}
 
 .map-visibility-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #dce9e5;background:#f2f8f6;color:#147d73;border-radius:20px;padding:8px 12px;font-size:10px;font-weight:800;margin:2px 0 13px}.map-visibility-toggle:active{transform:scale(.98)}
-/* Beranda: peta hanya tampil saat pengguna membuka alur pemesanan. */
-.app-shell .map-area{
-  height:clamp(230px,34vh,360px);
-  border-bottom:1px solid #e4ebe8;
-  display:none;
-}
+/* Peta booking: container selalu punya ukuran nyata agar renderer dapat menghitung viewport. */
+.app-shell .map-area{height:clamp(230px,34vh,360px);border-bottom:1px solid #e4ebe8;display:none;position:fixed;top:56px;bottom:calc(74px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(100%,560px);overflow:hidden;background:#e8efec;z-index:2}
+.app-shell .map-area #map{position:absolute;inset:0;width:100%;height:100%;min-height:0}
 
 /* Beranda: lokasi tampil singkat, lalu prompt pencarian berganti secara alami. */
 .home-search-copy b{
@@ -719,8 +716,7 @@ button,input,select,textarea{font:inherit;max-width:100%}
 </style>
 <style>
 
-/* Ride-booking reference layout: map-first with a familiar bottom sheet.
-   PLUITS owns its brand assets and colors; this is a UX baseline, not Grab artwork. */
+/* Ride-booking layout: one stable map viewport and one bottom sheet. */
 .app-shell.booking-active .appbar{position:relative;z-index:32}
 .app-shell.booking-active .map-area{display:block!important;position:fixed;top:56px;bottom:calc(74px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(100%,560px);height:auto;min-height:0;max-height:none;z-index:2;background:#e8efec;overflow:hidden}
 .app-shell.booking-active .booking-screen{display:flex;position:fixed;top:56px;bottom:calc(74px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(100%,560px);min-height:0;height:auto;align-items:flex-end;justify-content:center;overflow:hidden;background:transparent;z-index:12;pointer-events:none}
@@ -744,14 +740,14 @@ body.keyboard-open .bottom-nav{display:none!important}
 .app-shell.booking-active.sheet-collapsed .booking-screen{align-items:flex-end}
 .app-shell.keyboard-open.booking-active.sheet-expanded .booking-screen .content,.app-shell.keyboard-open.booking-active.sheet-collapsed .booking-screen .content{max-height:calc(var(--pluits-vvh,100dvh) - 64px)}
 .app-shell.booking-active .booking-screen .suggestions{position:relative;z-index:16;max-height:min(38vh,320px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.app-shell.booking-active .booking-screen .suggestion{min-height:52px;touch-action:pan-y}
+.app-shell.booking-active .booking-screen .suggestion{min-height:52px;touch-action:pan-y;align-items:flex-start}.app-shell.booking-active .booking-screen .suggestion>span:last-child{display:block;flex:1;min-width:0;overflow-wrap:anywhere}.app-shell.booking-active .booking-screen .suggestion b,.app-shell.booking-active .booking-screen .suggestion small{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 @media(max-width:600px){.app-shell.booking-active .booking-screen.search-active .content{max-height:calc(var(--pluits-vvh,100dvh) - 64px);padding-bottom:calc(18px + env(safe-area-inset-bottom))}.app-shell.booking-active.sheet-expanded .booking-screen .content{max-height:88dvh}.app-shell.booking-active.sheet-collapsed .booking-screen .content{max-height:43dvh}}
-.app-shell.booking-active .booking-screen .content:before{content:"";display:block;width:36px;height:4px;border-radius:8px;background:#dce5e1;margin:0 auto 13px}
+.app-shell.booking-active .booking-screen .content:before{content:none}
 .app-shell.booking-active .booking-screen .section-kicker{font-size:10px}
 .app-shell.booking-active .booking-screen .heading{font-size:23px}
 .app-shell.booking-active .booking-screen .subheading{font-size:12px;line-height:1.45;margin-bottom:14px}
 .app-shell.booking-active .booking-screen .locations{border-radius:14px;padding:0 12px;box-shadow:0 2px 9px #173b3508}
-.app-shell.booking-active .booking-screen .location-row{padding:13px 0;gap:10px}
+.app-shell.booking-active .booking-screen .location-row{padding:13px 0;gap:9px;align-items:center}.app-shell.booking-active .booking-screen .loc-main{flex:1 1 0;min-width:0}.app-shell.booking-active .booking-screen .map-tag{flex:0 0 auto;padding-inline:8px}.app-shell.booking-active .booking-screen .save-point{flex:0 0 30px;width:30px;min-width:30px;height:30px;padding:0;white-space:nowrap}
 .app-shell.booking-active .booking-screen .loc-main label{font-size:9px}
 .app-shell.booking-active .booking-screen .loc-main input{font-size:13px;min-height:22px}
 .app-shell.booking-active .booking-screen .loc-sub{font-size:9px}
@@ -876,7 +872,7 @@ body.keyboard-open .bottom-nav{display:none!important}
 <button class="nav-item" data-nav="profile"><span class="nav-icon">◉</span><small>Profil</small></button>
 </nav>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@6.19.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script>
 let maplibregl=window.maplibregl||null,mapRequested=false,deviceLocation=null;
 const $=id=>document.getElementById(id);
@@ -886,7 +882,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
 function formatPlace(p){const name=p.name||p.street||p.locality||p.city||'Lokasi terpilih';const parts=[p.housenumber&&p.street?p.housenumber+' '+p.street:p.street,p.district||p.suburb,p.city||p.town||p.county,p.state,p.country].filter((v,i,a)=>v&&v!==name&&a.indexOf(v)===i);return name+(parts.length?' · '+parts.slice(0,4).join(', '):'')}
 function setSub(field,text){$(field+'Sub').textContent=text}
-function updateSaveUI(field){$(field+'Save').classList.toggle('saved',!!coords[field]);$(field+'Save').textContent=coords[field]?'Tersimpan ✓':'Pilih';$(field+'Save').title=coords[field]?'Lokasi tersimpan otomatis. Ketuk untuk menyesuaikan titik':'Pilih lokasi terlebih dahulu'}
+function updateSaveUI(field){const button=$(field+'Save');button.classList.toggle('saved',!!coords[field]);button.innerHTML='<span aria-hidden="true">'+(coords[field]?'✓':'⌖')+'</span>';button.title=coords[field]?'Titik lokasi sudah tersimpan. Ketuk untuk menggeser pin':'Pilih titik pada peta';button.setAttribute('aria-label',coords[field]?'Geser titik lokasi':'Pilih titik lokasi')}
 function clearFare(){routeKm=0;routeDuration=0;routeGeometry=null;clearRouteLayer();['fareNmax','fareScoopy','fareCar','fareXL'].forEach(id=>{$(id).textContent='—';$(id).classList.add('pending')});$('priceSummary').classList.remove('show');$('routeReady').classList.remove('show');$('continueVehicle').disabled=true;$('findDriver').disabled=true}
 function clearRouteLayer(){if(!map||!map.getSource('trip-route'))return;map.getSource('trip-route').setData({type:'FeatureCollection',features:[]})}
 function drawLine(id,coordsLine,color,width){if(!map||!map.isStyleLoaded())return;const data={type:'Feature',properties:{},geometry:{type:'LineString',coordinates:coordsLine}};if(map.getSource(id))map.getSource(id).setData(data);else{map.addSource(id,{type:'geojson',data});map.addLayer({id:id+'-line',type:'line',source:id,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':color,'line-width':width,'line-opacity':.8}})}}
