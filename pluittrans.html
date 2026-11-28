@@ -728,7 +728,7 @@ button,input,select,textarea{font:inherit;max-width:100%}
 /* Saat kolom lokasi aktif, beri ruang penuh untuk keyboard dan hasil pencarian. */
 .app-shell.booking-active .booking-screen.search-active .content{max-height:calc(var(--pluits-vvh,100dvh) - 64px);padding-bottom:20px}
 .app-shell.booking-active .booking-screen.search-active .primary{display:none!important}
-.app-shell.keyboard-open .bottom-nav{display:none!important}
+body.keyboard-open .bottom-nav{display:none!important}
 .app-shell.keyboard-open.booking-active{height:var(--pluits-vvh,100dvh);min-height:var(--pluits-vvh,100dvh);padding-bottom:0!important}
 .app-shell.keyboard-open.booking-active .booking-screen{top:56px;bottom:0;height:auto}
 .app-shell.keyboard-open.booking-active .map-area{bottom:0;opacity:.18;pointer-events:none}
@@ -963,19 +963,19 @@ bindInput('pickup');bindInput('destination');
 // Ukur ruang layar yang tersisa ketika keyboard Android tampil.
 (function(){
  const app=document.querySelector('.app'),vv=window.visualViewport;let keyboard=false;
- function sync(){const h=vv?vv.height:window.innerHeight;document.documentElement.style.setProperty('--pluits-vvh',Math.round(h)+'px');const active=['pickup','destination'].includes(document.activeElement&&document.activeElement.id);const open=!!(vv&&window.innerHeight-h>130&&active);if(open!==keyboard){keyboard=open;app.classList.toggle('keyboard-open',open)}}
+ function sync(){const h=vv?vv.height:window.innerHeight;document.documentElement.style.setProperty('--pluits-vvh',Math.round(h)+'px');const active=['pickup','destination'].includes(document.activeElement&&document.activeElement.id);const open=!!(vv&&window.innerHeight-h>130&&active);if(open!==keyboard){keyboard=open;app.classList.toggle('keyboard-open',open);document.body.classList.toggle('keyboard-open',open)}}
  if(vv){vv.addEventListener('resize',sync);vv.addEventListener('scroll',sync)}
  window.addEventListener('resize',sync,{passive:true});document.addEventListener('focusin',sync);document.addEventListener('focusout',()=>setTimeout(sync,180));sync();
 })();
 // Handle panel dapat ditarik untuk memperbesar atau mengecilkan bottom sheet.
 (function(){
  const handle=$('sheetDragHandle'),app=document.querySelector('.app');if(!handle)return;
- let y0=0,y1=0,drag=false;
- function finish(){if(!drag)return;drag=false;const d=y1-y0;if(Math.abs(d)>26){app.classList.toggle('sheet-expanded',d>0);app.classList.toggle('sheet-collapsed',d<0)}}
+ let y0=0,y1=0,drag=false,suppressClick=false;
+ function finish(){if(!drag)return;drag=false;const d=y1-y0;if(Math.abs(d)>26){suppressClick=true;app.classList.toggle('sheet-expanded',d>0);app.classList.toggle('sheet-collapsed',d<0)}}
  handle.addEventListener('pointerdown',e=>{if(app.classList.contains('keyboard-open'))return;drag=true;y0=y1=e.clientY;handle.setPointerCapture(e.pointerId)});
  handle.addEventListener('pointermove',e=>{if(drag)y1=e.clientY});
  handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
- handle.addEventListener('click',()=>{if(app.classList.contains('keyboard-open'))return;const expanded=app.classList.contains('sheet-expanded');app.classList.toggle('sheet-expanded',!expanded);app.classList.toggle('sheet-collapsed',expanded)});
+ handle.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return}if(app.classList.contains('keyboard-open'))return;const expanded=app.classList.contains('sheet-expanded');app.classList.toggle('sheet-expanded',!expanded);app.classList.toggle('sheet-collapsed',expanded)});
  handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();handle.click()}});
 })();
 document.querySelectorAll('.map-tag').forEach(b=>b.addEventListener('click',()=>activateMap(b.dataset.mapFor)));
