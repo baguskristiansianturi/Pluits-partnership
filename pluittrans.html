@@ -728,6 +728,60 @@ button,input,select,textarea{font:inherit;max-width:100%}
 }
 .app-shell .appbar .brand-home:focus-visible{outline:2px solid #079b8e;outline-offset:3px;border-radius:5px}
 
+
+/* FINAL MOBILE LIVE-TRIP FIX: keep the map compact and give the operational panel the remaining viewport. */
+@media(max-width:760px){
+  html,body{height:100%;min-height:100%;overflow-x:hidden}
+  .app-shell.status-active{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+    overflow:hidden!important;padding:0!important;margin:0!important;
+  }
+  .app-shell.status-active .appbar{
+    display:flex!important;flex:0 0 56px!important;height:56px!important;min-height:56px!important;
+  }
+  .app-shell.status-active .map-area{
+    position:relative!important;inset:auto!important;transform:none!important;
+    display:block!important;flex:0 0 clamp(185px,27vh,245px)!important;
+    width:100%!important;height:clamp(185px,27vh,245px)!important;
+    min-height:185px!important;max-height:245px!important;overflow:hidden!important;
+  }
+  .app-shell.status-active .map-area #map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+  .app-shell.status-active .booking-screen.hide,
+  .app-shell.status-active .home-screen.hide{display:none!important}
+  .app-shell.status-active .status-screen.show{
+    display:block!important;position:relative!important;flex:1 1 0!important;
+    width:100%!important;min-height:0!important;height:0!important;max-height:none!important;
+    overflow-y:auto!important;overflow-x:hidden!important;
+    padding:10px 13px calc(82px + env(safe-area-inset-bottom))!important;
+    margin:0!important;background:#f7faf9!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+  }
+  .app-shell.status-active .status-top{margin:0 0 8px!important}
+  .app-shell.status-active .status-eta-strip{margin:0 0 9px!important;padding:9px 11px!important}
+  .app-shell.status-active .status-title{font-size:17px!important;margin:3px 0!important}
+  .app-shell.status-active .status-copy{font-size:10px!important;margin:0 0 8px!important}
+  .app-shell.status-active .driver-motion-banner{margin:8px 0!important;padding:9px 11px!important;min-height:66px!important}
+  .app-shell.status-active .driver-card{display:block!important;margin:8px 0!important;padding:11px!important}
+  .app-shell.status-active .driver-meta{margin-top:8px!important;padding-top:8px!important}
+  .app-shell.status-active .chat-bubble{margin-top:8px!important;padding:8px 10px!important}
+  .app-shell.status-active .driver-near-card.show,
+  .app-shell.status-active .arrival-card.show{display:flex!important;margin:8px 0!important}
+  .app-shell.status-active .arrival-card.show{display:block!important}
+  .app-shell.status-active .timeline{margin:9px 0 14px!important}
+  .app-shell.status-active .timeline-item{min-height:34px!important}
+  .app-shell.status-active #searchStage,
+  .app-shell.status-active #driverStage{width:100%!important;max-width:none!important;min-height:0!important}
+  .app-shell.status-active #driverStage[style*="display: none"]{display:none!important}
+  .app-shell.status-active .searching-card{min-height:145px!important;padding:12px!important}
+  .app-shell.status-active .radar{width:78px!important;height:78px!important;margin:0 auto 8px!important}
+  .app-shell.status-active .bottom-nav{z-index:160!important}
+}
+@media(min-width:761px){
+  .app-shell.status-active{display:flex!important;flex-direction:column!important;height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;padding-bottom:0!important}
+  .app-shell.status-active .status-screen.show{flex:1 1 0!important;min-height:0!important;height:0!important;overflow-y:auto!important;padding-bottom:30px!important}
+}
+
 </style>
 <style>
 
