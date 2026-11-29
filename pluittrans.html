@@ -997,38 +997,6 @@ body.keyboard-open .bottom-nav{display:none!important}
  .app-shell.status-active.status-sheet-collapsed .status-screen.show #searchStage,
  .app-shell.status-active.status-sheet-collapsed .status-screen.show #driverStage{display:none!important}
 }
-
-/* PLUITS Trans: panel pemesanan selalu bisa dibuka kembali dan CTA tetap terjangkau. */
-.app-shell.booking-active .booking-screen .sheet-drag-handle{
- display:flex!important;visibility:visible!important;opacity:1!important;
- min-height:42px!important;height:42px!important;position:relative!important;
- z-index:90!important;pointer-events:auto!important;touch-action:none!important;
-}
-.app-shell.booking-active.sheet-collapsed .booking-screen .content{
- min-height:104px!important;max-height:104px!important;overflow:hidden!important;
-}
-.app-shell.booking-active.has-ready-route.sheet-collapsed .booking-screen .content{
- min-height:154px!important;max-height:154px!important;overflow-y:auto!important;
-}
-.app-shell.booking-active.has-ready-route.sheet-collapsed .booking-screen .content #routeReady{
- display:flex!important;margin:2px 0 8px!important;
-}
-.app-shell.booking-active.has-ready-route.sheet-collapsed .booking-screen .content #continueVehicle{
- display:block!important;visibility:visible!important;opacity:1!important;
- width:100%!important;min-height:44px!important;margin:0!important;
- position:relative!important;z-index:95!important;
-}
-.app-shell.booking-active.sheet-collapsed .booking-screen .content .booking-step:not(.active){
- display:none!important;
-}
-.app-shell.booking-active .booking-screen.search-active .sheet-drag-handle{
- display:flex!important;
-}
-@media(max-width:600px){
- .app-shell.booking-active.has-ready-route.sheet-collapsed .booking-screen .content{
-  min-height:154px!important;max-height:154px!important;
- }
-}
 </style>
 </head>
 <body>
@@ -1166,7 +1134,7 @@ function makePin(field){const el=document.createElement('div');el.className='pin
 function putMarker(field,p){if(!map||!p)return;const ll=[p.lng,p.lat];if(markers[field]){markers[field].setLngLat(ll);markers[field].setDraggable(true)}else{markers[field]=new maplibregl.Marker({element:makePin(field),draggable:true,anchor:'bottom'}).setLngLat(ll).addTo(map);markers[field].on('dragend',()=>{const q=markers[field].getLngLat();coords[field]={lat:q.lat,lng:q.lng};saved[field]=true;updateSaveUI(field);setSub(field,'Titik disimpan otomatis');clearFare();reversePoint(field,coords[field],false).then(()=>{if(coords.pickup&&coords.destination)calculateRoute();else updateContinue()})})}}
 function setPoint(field,p,label,subtitle){coords[field]={lat:p.lat,lng:p.lng};saved[field]=true;$(field).value=label;setSub(field,subtitle||'Lokasi tersimpan otomatis');putMarker(field,p);updateSaveUI(field);clearFare();refreshNearbyAroundPickup();map && map.easeTo({center:[p.lng,p.lat],zoom:16,duration:500});$('mapCaption').textContent=field==='pickup'?'Titik jemput dipilih':'Titik tujuan dipilih';if(coords.pickup&&coords.destination)calculateRoute();else updateContinue();}
 function syncMapBounds(){const pts=[];['pickup','destination'].forEach(k=>{if(coords[k])pts.push([coords[k].lng,coords[k].lat])});if(pts.length)fitPoints(pts)}
-function updateContinue(){const ready=!!(coords.pickup&&coords.destination&&routeKm>0);const button=$('continueVehicle');const shell=document.querySelector('.app-shell');if(shell)shell.classList.toggle('has-ready-route',ready);button.disabled=!ready;button.textContent=ready?'Lanjutkan':'Pilih lokasi jemput & tujuan';button.setAttribute('aria-disabled',String(!ready));$('findDriver').disabled=!(ready&&(vehicle.startsWith('car-')||!!gender));if(ready){$('routeReady').classList.add('show');expandBookingSheet()}}
+function updateContinue(){const ready=!!(coords.pickup&&coords.destination&&routeKm>0);const button=$('continueVehicle');button.disabled=!ready;button.textContent=ready?'Lanjutkan':'Pilih lokasi jemput & tujuan';button.setAttribute('aria-disabled',String(!ready));$('findDriver').disabled=!(ready&&(vehicle.startsWith('car-')||!!gender));if(ready){$('routeReady').classList.add('show');expandBookingSheet()}}
 async function reversePoint(field,p,fit=true){$(field).value='Mengambil alamat titik…';try{const u='https://photon.komoot.io/reverse/?lat='+p.lat+'&lon='+p.lng+'&lang=id';const r=await fetch(u,{headers:{Accept:'application/json'}});if(!r.ok)throw Error();const j=await r.json(),prop=j.features && j.features[0] && j.features[0].properties;$(field).value=prop?formatPlace(prop):'Titik pilihan di peta';setSub(field,p.lat.toFixed(5)+', '+p.lng.toFixed(5)+' · lokasi tersimpan otomatis')}catch(e){$(field).value='Titik pilihan di peta';setSub(field,p.lat.toFixed(5)+', '+p.lng.toFixed(5)+' · lokasi tersimpan otomatis')}if(fit)map && map.easeTo({center:[p.lng,p.lat],zoom:17});updateSaveUI(field)}
 function savePoint(field){if(!coords[field]){notify('Cari dan pilih lokasi terlebih dahulu');return}activateMap(field);notify('Geser pin atau pilih titik baru pada peta. Lokasi akan tersimpan otomatis.')}
 function activateMap(field){activeField=field;mapMode=field;mapArea.style.display='block';const mt=$('toggleTripMap');if(mt){mt.querySelector('span').textContent='Sembunyikan peta';mt.setAttribute('aria-expanded','true')}map && map.resize();document.querySelectorAll('.map-tag').forEach(b=>b.classList.toggle('active',b.dataset.mapFor===field));$('mapHint').textContent=field==='pickup'?'Pilih titik jemput pada peta. Geser pin untuk menyesuaikan.':'Pilih titik tujuan pada peta. Geser pin untuk menyesuaikan.';$('mapHint').classList.add('show');$('mapCaption').textContent=field==='pickup'?'Atur titik jemput':'Atur titik tujuan';if(coords[field])map.easeTo({center:[coords[field].lng,coords[field].lat],zoom:17});else map.easeTo({zoom:15});}
@@ -1257,7 +1225,7 @@ bindInput('pickup');bindInput('destination');
  const handle=$('sheetDragHandle'),app=document.querySelector('.app-shell');if(!handle||!app)return;
  let y0=0,y1=0,drag=false,moved=false;
  const setState=expanded=>{app.classList.toggle('sheet-expanded',expanded);app.classList.toggle('sheet-collapsed',!expanded);setTimeout(()=>{if(map){map.resize();map.triggerRepaint()}},100)};
- handle.addEventListener('pointerdown',e=>{if(app.classList.contains('keyboard-open')){const focused=document.activeElement;const typing=focused&&(['pickup','destination'].includes(focused.id));if(typing)return;setBookingSearchMode(false);}drag=true;moved=false;y0=y1=e.clientY;try{handle.setPointerCapture(e.pointerId)}catch(_){};});
+ handle.addEventListener('pointerdown',e=>{if(app.classList.contains('keyboard-open'))return;drag=true;moved=false;y0=y1=e.clientY;try{handle.setPointerCapture(e.pointerId)}catch(_){};});
  handle.addEventListener('pointermove',e=>{if(drag){y1=e.clientY;if(Math.abs(y1-y0)>8)moved=true}});
  const finish=()=>{if(!drag)return;drag=false;const delta=y1-y0;if(moved&&Math.abs(delta)>18)setState(delta<0);};
  handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
