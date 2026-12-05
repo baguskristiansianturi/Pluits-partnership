@@ -114,13 +114,16 @@ for (const selector of ['#driverName', '#driverPhotoImage', '#driverPlate', '#op
       await page.locator('#driverPhotoImage').evaluate(el => { el.src = driverAvatarData('motor'); });
       const avatarSource = await page.locator('#driverPhotoImage').getAttribute('src');
       if (!avatarSource || !avatarSource.startsWith('data:image/svg+xml')) failures.push({ viewport: size.name, issue: 'driver profile avatar must not depend on random external photo service', avatarSource });
-      console.log('DEBUG driver contact '+JSON.stringify(await page.locator('#openDriverChat').evaluate(el => {const info=node=>{const c=getComputedStyle(node),r=node.getBoundingClientRect();return {tag:node.tagName,id:node.id,cls:node.className,display:c.display,visibility:c.visibility,opacity:c.opacity,overflow:c.overflow,rect:{x:r.x,y:r.y,w:r.width,h:r.height}}};return {button:info(el),actions:info(el.parentElement),card:info(el.closest('.driver-card')),stage:info(el.closest('#driverStage')),screen:info(el.closest('#statusScreen')),app:info(el.closest('.app-shell'))}})));
       await page.locator('#openDriverChat').click();
-      if (!await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat panel did not open' });
-      const chatMessage = await page.locator('#driverChatMessages').innerText();
-      if (!chatMessage.includes('Mohon tunggu')) failures.push({ viewport: size.name, issue: 'initial driver chat message missing', chatMessage });
-      await page.locator('#closeDriverChat').click();
-      if (await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat did not close' });
+      if (!await page.locator('#navPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat did not open the messages inbox' });
+      const chatMessage = await page.locator('#navPanel').innerText();
+      if (!chatMessage.includes('Mohon ditunggu')) failures.push({ viewport: size.name, issue: 'initial driver message missing from inbox', chatMessage });
+      if (!await page.locator('#driverInboxForm').isVisible()) failures.push({ viewport: size.name, issue: 'driver conversation composer missing from messages inbox' });
+      await page.locator('#driverInboxInput').fill('Baik, saya tunggu.');
+      await page.locator('#driverInboxForm button[type="submit"]').click();
+      if (!(await page.locator('#navPanel').innerText()).includes('Baik, saya tunggu.')) failures.push({ viewport: size.name, issue: 'driver reply was not added to conversation' });
+      await page.locator('[data-chat-back]').click();
+      if (!(await page.locator('#navPanel').innerText()).includes('Driver')) failures.push({ viewport: size.name, issue: 'driver conversation missing from messages list after returning' });
 
       for (const stage of ['near', 'almost']) {
         await page.evaluate(stage => window.setTripVisualStage(stage), stage);
