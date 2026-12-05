@@ -44,7 +44,7 @@ const sizes = [
           sweep: !!pluitsSearchSweep,
           ring: !!pluitsSearchRing,
           nearbySignals: pluitsSearchMarkers.length,
-          sweepAnimation: getComputedStyle(pluitsSearchSweep.getElement()).animationName
+          sweepAnimation: getComputedStyle(pluitsSearchSweep.getElement(), '::before').animationName
         };
       });
       if (!radarSetup.helper || !radarSetup.sweep || !radarSetup.ring || radarSetup.nearbySignals !== 5 || radarSetup.sweepAnimation !== 'pluitsSearchSpin') {
@@ -111,9 +111,11 @@ const sizes = [
           sheetRight: Math.round(r.right),
           sheetTop: Math.round(r.top),
           sheetBottom: Math.round(r.bottom),
-          screenHeight: Math.round(r.height)
+          screenHeight: Math.round(r.height),
+          map: (() => { const m = document.querySelector('.map-area')?.getBoundingClientRect(); return m ? {top:Math.round(m.top),bottom:Math.round(m.bottom),height:Math.round(m.height),width:Math.round(m.width)} : null; })()
         };
       });
+      if (!layout.map || layout.map.height < size.height * .8 || layout.map.width > size.width + 1) failures.push({ viewport: size.name, issue: 'trip map must remain the full-screen primary surface', map: layout.map });
       if (layout.documentWidth > size.width + 1 || layout.sheetLeft < -1 || layout.sheetRight > size.width + 1 || layout.sheetBottom > size.height + 1) {
         failures.push({ viewport: size.name, issue: 'trip UI overflows viewport', layout });
       }
