@@ -79,6 +79,7 @@ const sizes = [
       for (const selector of ['#editTripPickup', '#shareTripLocation']) {
         if (!await page.locator(selector).isVisible()) failures.push({ viewport: size.name, issue: 'trip utility action missing', selector });
       }
+      await page.evaluate(() => { tripState = 'assigned'; });
       await page.locator('#editTripPickup').click();
       const pickupEdit = await page.evaluate(() => ({
         active: document.querySelector('.app-shell').classList.contains('trip-pickup-edit'),
@@ -86,7 +87,6 @@ const sizes = [
         limit: document.querySelector('#mapHint')?.textContent
       }));
       if (!pickupEdit.active || !pickupEdit.title.includes('jemput') || !pickupEdit.limit.includes('200 meter')) failures.push({ viewport: size.name, issue: 'pickup adjustment mode missing or not bounded', pickupEdit });
-      await page.evaluate(() => { tripState = 'assigned'; });
       await page.evaluate(() => document.querySelector('.app-shell').classList.remove('trip-pickup-edit'));
 for (const selector of ['#driverName', '#driverPhotoImage', '#driverPlate', '#openDriverChat', '.driver-card']) {
         if (!await page.locator(selector).isVisible()) failures.push({ viewport: size.name, issue: 'driver profile element not visible', selector });
