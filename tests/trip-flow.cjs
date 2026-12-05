@@ -180,3 +180,5 @@ for (const selector of ['#driverName', '#driverPhotoImage', '#driverPlate', '#op
   console.error(error);
   process.exit(1);
 });
+
+// Regression coverage: compact status panel preserves the map as the primary surface.
