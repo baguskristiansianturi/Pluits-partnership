@@ -1182,6 +1182,14 @@ body.keyboard-open .bottom-nav{display:none!important}
 .app-shell.trip-flow-visible.trip-chat-open .status-screen.show{max-height:calc(100dvh - 116px - env(safe-area-inset-bottom))!important}
 </style>
 
+<style id="map-first-live-trip-stage-visibility">
+/* Override legacy collapsed-sheet rules: compact mode must hide only excess detail, never the active driver stage. */
+.app-shell.trip-flow-visible.status-active.status-sheet-collapsed.trip-stage-assigned .status-screen.show #driverStage,
+.app-shell.trip-flow-visible.status-active.status-sheet-collapsed.trip-stage-near .status-screen.show #driverStage,
+.app-shell.trip-flow-visible.status-active.status-sheet-collapsed.trip-stage-almost .status-screen.show #driverStage,
+.app-shell.trip-flow-visible.status-active.status-sheet-collapsed.trip-stage-riding .status-screen.show #driverStage,
+.app-shell.trip-flow-visible.status-active.status-sheet-collapsed.trip-stage-completed .status-screen.show #driverStage{display:block!important;visibility:visible!important;opacity:1!important}
+</style>
 <style id="map-first-live-trip-layout">
 /* Live trip: keep the moving map as the main screen; status is a compact, reversible bottom sheet. */
 .app-shell.status-active{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;z-index:9999!important;overflow:hidden!important;padding-bottom:0!important;display:flex!important;flex-direction:column!important}
