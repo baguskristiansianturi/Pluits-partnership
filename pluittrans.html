@@ -2055,7 +2055,6 @@ function startDriverSearchRadar(){
   pluitsSearchMarkers.push(new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(point).addTo(map));
  });
  window.setTimeout(()=>{const hit=pluitsSearchMarkers[2]?.getElement();if(hit)hit.classList.add('ping-selected')},4300);
- /*
  map.easeTo({center,zoom:15.7,duration:900});
  $('mapCaption').textContent='Pemindaian area sekitar titik jemput';
  $('searchMessage').textContent='Memindai driver di sekitar Anda';
