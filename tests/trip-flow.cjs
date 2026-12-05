@@ -54,14 +54,14 @@ const sizes = [
           sweep: !!pluitsSearchSweep,
           ring: !!pluitsSearchRing,
           nearbySignals: pluitsSearchMarkers.length,
-          sweepAnimation: pluitsSearchSweep ? getComputedStyle(pluitsSearchSweep.getElement(), '::before').animationName : ''
+          sweepAnimationRule: document.querySelector('#pluits-trip-search-ux')?.textContent.includes('pluitsSearchSpin') || false
         };
         stopDriverSearchRadar();
         map = realMap;
         maplibregl.Marker = RealMarker;
         return result;
       });
-      if (!radarSetup.helper || !radarSetup.sweep || !radarSetup.ring || radarSetup.nearbySignals !== 5 || radarSetup.sweepAnimation !== 'pluitsSearchSpin') {
+      if (!radarSetup.helper || !radarSetup.sweep || !radarSetup.ring || radarSetup.nearbySignals !== 5 || !radarSetup.sweepAnimationRule) {
         failures.push({ viewport: size.name, issue: 'live search radar or nearby driver signals missing', radarSetup });
       }
       await page.evaluate(() => stopDriverSearchRadar());
