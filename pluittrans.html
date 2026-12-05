@@ -1184,7 +1184,7 @@ body.keyboard-open .bottom-nav{display:none!important}
 
 <style id="map-first-live-trip-layout">
 /* Live trip: keep the moving map as the main screen; status is a compact, reversible bottom sheet. */
-.app-shell.status-active{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding-bottom:0!important;display:flex!important;flex-direction:column!important}
+.app-shell.status-active{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;z-index:9999!important;overflow:hidden!important;padding-bottom:0!important;display:flex!important;flex-direction:column!important}
 .app-shell.status-active .appbar{flex:0 0 54px!important;height:54px!important;min-height:54px!important}
 .app-shell.status-active .map-area{position:relative!important;inset:auto!important;transform:none!important;display:block!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:44vh!important;max-height:none!important;overflow:hidden!important;z-index:1!important}
 .app-shell.status-active .map-area #map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
