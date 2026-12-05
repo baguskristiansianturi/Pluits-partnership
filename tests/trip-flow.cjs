@@ -23,6 +23,24 @@ const sizes = [
       await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 20000 });
       await page.waitForFunction(() => typeof window.setTripVisualStage === 'function', { timeout: 15000 });
 
+
+      // Verify transaction details and the local support chat on each viewport.
+      await page.locator('.bottom-nav [data-nav="trips"]').click();
+      const tripPage = await page.evaluate(() => ({heading:document.querySelector('#navPanel h1')?.textContent||'',tabs:document.querySelectorAll('#navPanel [data-trip-tab]').length,panel:(()=>{const r=document.querySelector('#navPanel').getBoundingClientRect();return {left:r.left,right:r.right}})()}));
+      if(!tripPage.heading.includes('Transaksi')||tripPage.tabs!==2||tripPage.panel.left < -1||tripPage.panel.right > size.width+1) failures.push({viewport:size.name,issue:'transaction page layout failed',tripPage});
+      await page.evaluate(()=>{localOrders.unshift({id:'TEST-RESPONSIVE',items:[{name:'Pesanan uji',qty:1,price:10000}],total:10000,address:'Alamat uji',status:'Menunggu'});showNavPage('trips')});
+      await page.locator('[data-order-detail="TEST-RESPONSIVE"]').click();
+      if(!(await page.locator('#navPanel').innerText()).includes('Alamat uji')) failures.push({viewport:size.name,issue:'transaction detail action failed'});
+      await page.locator('.bottom-nav [data-nav="messages"]').click();
+      await page.locator('[data-chat-open="support"]').click();
+      await page.locator('#supportChatInput').fill('Tes pesan dari perangkat');
+      await page.locator('#supportChatForm button[type="submit"]').click();
+      if(!(await page.locator('#supportChatMessages').innerText()).includes('Tes pesan dari perangkat')) failures.push({viewport:size.name,issue:'support message send failed'});
+      await page.locator('[data-chat-back]').click();
+      const chatBounds=await page.locator('#navPanel').boundingBox();
+      if(!chatBounds||chatBounds.x < -1||chatBounds.x+chatBounds.width > size.width+1) failures.push({viewport:size.name,issue:'chat page overflow',chatBounds});
+      await page.evaluate(()=>{localOrders=localOrders.filter(o=>o.id!=='TEST-RESPONSIVE');supportMessages=supportMessages.filter(m=>m.text!=='Tes pesan dari perangkat');persistSupportMessages();showNavPage('home')});
+
       const setup = await page.evaluate(() => {
         const app = document.querySelector('.app-shell');
         const screen = document.querySelector('#statusScreen');
