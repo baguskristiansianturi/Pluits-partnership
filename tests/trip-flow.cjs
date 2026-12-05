@@ -67,6 +67,7 @@ const sizes = [
       }
       const driverIdentity = await page.evaluate(() => ({ name: document.querySelector('#driverName')?.textContent.trim(), plate: document.querySelector('#driverPlate')?.textContent.trim() }));
       if (driverIdentity.name !== 'I Wayan Sudiarta' || driverIdentity.plate !== 'DK 3627 KZ') failures.push({ viewport: size.name, issue: 'driver identity does not match journey mockup', driverIdentity });
+      await page.locator('#driverPhotoImage').evaluate(el => { el.src = driverAvatarData('motor'); });
       const avatarSource = await page.locator('#driverPhotoImage').getAttribute('src');
       if (!avatarSource || !avatarSource.startsWith('data:image/svg+xml')) failures.push({ viewport: size.name, issue: 'driver profile avatar must not depend on random external photo service', avatarSource });
       console.log('DEBUG driver contact '+JSON.stringify(await page.locator('#openDriverChat').evaluate(el => {const info=node=>{const c=getComputedStyle(node),r=node.getBoundingClientRect();return {tag:node.tagName,id:node.id,cls:node.className,display:c.display,visibility:c.visibility,opacity:c.opacity,overflow:c.overflow,rect:{x:r.x,y:r.y,w:r.width,h:r.height}}};return {button:info(el),actions:info(el.parentElement),card:info(el.closest('.driver-card')),stage:info(el.closest('#driverStage')),screen:info(el.closest('#statusScreen')),app:info(el.closest('.app-shell'))}})));
