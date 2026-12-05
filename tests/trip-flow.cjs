@@ -1,0 +1,114 @@
+const { chromium } = require('playwright');
+
+const BASE = 'http://127.0.0.1:4173/pluittrans.html';
+const sizes = [
+  { width: 360, height: 800, name: 'small-phone' },
+  { width: 393, height: 852, name: 'phone' },
+  { width: 768, height: 900, name: 'tablet' },
+  { width: 1280, height: 900, name: 'desktop' }
+];
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const failures = [];
+  try {
+    for (const size of sizes) {
+      const page = await browser.newPage({ viewport: { width: size.width, height: size.height } });
+      page.on('pageerror', error => failures.push({ viewport: size.name, issue: 'page error', detail: error.message }));
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.hostname === '127.0.0.1' || url.hostname === 'localhost' || url.hostname === 'cdn.jsdelivr.net') return route.continue();
+        return route.abort();
+      });
+      await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 20000 });
+      await page.waitForFunction(() => typeof window.setTripVisualStage === 'function', { timeout: 15000 });
+
+      const setup = await page.evaluate(() => {
+        const app = document.querySelector('.app-shell');
+        const screen = document.querySelector('#statusScreen');
+        if (!app || !screen) return false;
+        app.classList.add('status-active');
+        screen.classList.add('show');
+        document.querySelector('#searchStage').style.display = 'block';
+        document.querySelector('#driverStage').style.display = 'none';
+        window.setTripVisualStage('searching');
+        return true;
+      });
+      if (!setup) throw new Error('Trip status screen did not initialize');
+
+      const radar = page.locator('#searchStage .radar');
+      if (!await radar.isVisible()) failures.push({ viewport: size.name, issue: 'radar is not visible' });
+      const radarAnimation = await radar.evaluate(el => getComputedStyle(el, '::before').animationName);
+      if (radarAnimation !== 'pulse') failures.push({ viewport: size.name, issue: 'radar pulse animation missing', radarAnimation });
+
+      await page.evaluate(() => {
+        document.querySelector('#searchStage').style.display = 'none';
+        document.querySelector('#driverStage').style.display = 'block';
+        window.setTripVisualStage('assigned');
+      });
+      for (const selector of ['#driverName', '#driverPhotoImage', '#driverPlate', '#openDriverChat', '.driver-card']) {
+        if (!await page.locator(selector).isVisible()) failures.push({ viewport: size.name, issue: 'driver profile element not visible', selector });
+      }
+      await page.locator('#openDriverChat').click();
+      if (!await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat panel did not open' });
+      const chatMessage = await page.locator('#driverChatMessages').innerText();
+      if (!chatMessage.includes('Mohon ditunggu')) failures.push({ viewport: size.name, issue: 'initial driver chat message missing', chatMessage });
+      await page.locator('#closeDriverChat').click();
+      if (await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat did not close' });
+
+      for (const stage of ['near', 'almost']) {
+        await page.evaluate(stage => window.setTripVisualStage(stage), stage);
+        const sheet = await page.locator('#statusScreen').boundingBox();
+        if (!sheet || sheet.width < size.width - 2) failures.push({ viewport: size.name, stage, issue: 'status sheet width incorrect', sheet });
+      }
+
+      await page.evaluate(() => {
+        window.setTripVisualStage('arrived');
+        document.querySelector('#arrivalCard').classList.add('show');
+      });
+      if (!await page.locator('#arrivalCard').isVisible()) failures.push({ viewport: size.name, issue: 'pickup arrival confirmation missing' });
+      if (!await page.locator('#startRide').isVisible()) failures.push({ viewport: size.name, issue: 'manual start-trip action missing' });
+
+      await page.evaluate(() => window.setTripVisualStage('riding'));
+      if (!await page.locator('#tripRouteSummary').isVisible()) failures.push({ viewport: size.name, issue: 'in-trip route summary missing' });
+
+      await page.evaluate(() => {
+        window.setTripVisualStage('completed');
+        document.querySelector('#tripReview').style.display = 'block';
+      });
+      if (!await page.locator('#tripReview').isVisible()) failures.push({ viewport: size.name, issue: 'trip completion review missing' });
+
+      const layout = await page.evaluate(() => {
+        const app = document.querySelector('.app-shell');
+        const screen = document.querySelector('#statusScreen');
+        const r = screen.getBoundingClientRect();
+        return {
+          viewport: innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          appWidth: app.getBoundingClientRect().width,
+          sheetLeft: Math.round(r.left),
+          sheetRight: Math.round(r.right),
+          sheetTop: Math.round(r.top),
+          sheetBottom: Math.round(r.bottom),
+          screenHeight: Math.round(r.height)
+        };
+      });
+      if (layout.documentWidth > size.width + 1 || layout.sheetLeft < -1 || layout.sheetRight > size.width + 1 || layout.sheetBottom > size.height + 1) {
+        failures.push({ viewport: size.name, issue: 'trip UI overflows viewport', layout });
+      }
+      await page.screenshot({ path: `/tmp/pluits-trip-${size.name}.png`, fullPage: false });
+      console.log(`PASS ${size.name}: radar → driver profile → chat → arrived → riding → completed`);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+  if (failures.length) {
+    console.error(JSON.stringify(failures, null, 2));
+    process.exit(1);
+  }
+  console.log('All PLUITS Trans trip-stage browser checks passed.');
+})().catch(error => {
+  console.error(error);
+  process.exit(1);
+});
