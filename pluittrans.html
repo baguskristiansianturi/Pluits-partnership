@@ -1611,7 +1611,7 @@ function initMap(){
  if(!maplibregl){$('mapLoading').textContent='Komponen peta belum berhasil dimuat. Periksa koneksi lalu muat ulang.';return}
  let mapReady=false,fallbackTried=false;
  const fallbackStyle={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm-raster',type:'raster',source:'osm',minzoom:0,maxzoom:19}]};
- map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/bright',center:deviceLocation?[deviceLocation.lng,deviceLocation.lat]:[bali.lng,bali.lat],zoom:16,attributionControl:true,dragRotate:false,pitchWithRotate:false,antialias:true,cooperativeGestures:false});
+ map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/bright',center:deviceLocation?[deviceLocation.lng,deviceLocation.lat]:[bali.lng,bali.lat],zoom:16,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false,antialias:true,cooperativeGestures:false});
  map.on('dragstart',()=>{cameraUserInteracting=true});
  map.on('rotatestart',()=>{cameraUserInteracting=true});
  map.getCanvasContainer().addEventListener('wheel',()=>{cameraUserInteracting=true},{passive:true});
