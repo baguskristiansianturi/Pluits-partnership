@@ -59,10 +59,10 @@ const sizes = [
         return chain;
       });
       console.log('CHAT_BUTTON_LAYOUT ' + size.name + ' ' + JSON.stringify(chatButtonLayout));
-      await page.locator('#openDriverChat').click({ force: true });
+      await page.locator('#openDriverChat').click();
       if (!await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat panel did not open' });
       const chatMessage = await page.locator('#driverChatMessages').innerText();
-      if (!chatMessage.includes('Mohon ditunggu')) failures.push({ viewport: size.name, issue: 'initial driver chat message missing', chatMessage });
+      if (!chatMessage.includes('Mohon tunggu')) failures.push({ viewport: size.name, issue: 'initial driver chat message missing', chatMessage });
       await page.locator('#closeDriverChat').click();
       if (await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat did not close' });
 
