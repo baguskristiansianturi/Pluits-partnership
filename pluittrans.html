@@ -1133,8 +1133,8 @@ body.keyboard-open .bottom-nav{display:none!important}
 .app-shell.trip-flow-visible.trip-stage-riding #driverStage,
 .app-shell.trip-flow-visible.trip-stage-completed #driverStage{display:block!important}
 .app-shell.trip-flow-visible .driver-card.show{display:block!important;visibility:visible!important;opacity:1!important}
-.app-shell.trip-flow-visible .driver-contact-actions{display:flex!important;visibility:visible!important}
-.app-shell.trip-flow-visible .driver-contact-btn{display:flex!important;visibility:visible!important;min-height:42px!important;align-items:center!important;justify-content:center!important}
+.app-shell.trip-flow-visible .driver-contact-actions{display:flex!important;visibility:visible!important;gap:8px!important}
+.app-shell.trip-flow-visible .driver-contact-btn{display:flex!important;visibility:visible!important;flex:1 1 0!important;width:100%!important;min-width:0!important;min-height:42px!important;align-items:center!important;justify-content:center!important}
 .app-shell.trip-flow-visible .driver-chat-panel.open{display:block!important;visibility:visible!important}
 .app-shell.trip-flow-visible .radar{display:grid!important;visibility:visible!important;opacity:1!important}
 .app-shell.trip-flow-visible.trip-stage-searching .searching-card{display:flex!important;visibility:visible!important;min-height:180px!important}
@@ -1245,6 +1245,7 @@ body.keyboard-open .bottom-nav{display:none!important}
 <button class="primary" id="findDriver" disabled>Cari driver</button>
 </div>
 </div>
+</div>
 <section class="status-screen" id="statusScreen">
 <div class="status-sheet-handle" id="statusSheetHandle" role="button" tabindex="0" aria-label="Tarik panel ke atas untuk membuka detail, tarik ke bawah untuk mengecilkan"><span></span></div>
 <div class="status-top"><button class="back" id="backBooking" aria-label="Kembali">‹</button><div><small>PLUITS Trans</small><b id="statusEyebrow">Mencari pengemudi</b></div></div>
@@ -1290,7 +1291,6 @@ body.keyboard-open .bottom-nav{display:none!important}
 </div>
 </section>
 <div class="toast" id="toast"></div>
-</div>
 <nav class="bottom-nav" aria-label="Navigasi PLUITS Trans">
 <button class="nav-item brand-nav active" data-nav="home" aria-label="Beranda PLUITS Trans"><span class="nav-brand">p</span><small>Trans</small></button>
 <button class="nav-item" data-nav="trips"><span class="nav-icon">▤</span><small>Transaksi</small></button>
