@@ -49,6 +49,8 @@ const sizes = [
       for (const selector of ['#driverName', '#driverPhotoImage', '#driverPlate', '#openDriverChat', '.driver-card']) {
         if (!await page.locator(selector).isVisible()) failures.push({ viewport: size.name, issue: 'driver profile element not visible', selector });
       }
+      const driverIdentity = await page.evaluate(() => ({ name: document.querySelector('#driverName')?.textContent.trim(), plate: document.querySelector('#driverPlate')?.textContent.trim() }));
+      if (driverIdentity.name !== 'I Wayan Sudiarta' || driverIdentity.plate !== 'DK 3627 KZ') failures.push({ viewport: size.name, issue: 'driver identity does not match journey mockup', driverIdentity });
       await page.locator('#openDriverChat').click();
       if (!await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat panel did not open' });
       const chatMessage = await page.locator('#driverChatMessages').innerText();
