@@ -1293,6 +1293,74 @@ body.keyboard-open .bottom-nav{display:none!important}
  max-height:calc(100dvh - 112px - env(safe-area-inset-bottom))!important;
 }
 
+
+/* Responsive navigation, transactions, messaging and map-first trip status */
+.app-shell .nav-panel{width:100%;min-height:0;height:auto;max-width:680px;margin:0 auto;padding:clamp(16px,4vw,26px) clamp(14px,4vw,24px) calc(108px + env(safe-area-inset-bottom));overflow:visible;overflow-wrap:anywhere}
+.app-shell .nav-panel h1,.app-shell .nav-panel h2{line-height:1.18;letter-spacing:-.035em}
+.app-shell .nav-panel button,.app-shell .nav-panel a{touch-action:manipulation}
+.app-shell .nav-panel input,.app-shell .nav-panel select,.app-shell .nav-panel textarea{width:100%;min-width:0;max-width:100%;min-height:44px;font:inherit}
+.app-shell .bottom-nav{z-index:80;padding-bottom:env(safe-area-inset-bottom);padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.app-shell .nav-item{min-width:0;min-height:54px;flex:1 1 0;touch-action:manipulation}.app-shell .nav-item small{white-space:nowrap}
+.nav-panel .trip-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 14px}
+.nav-panel .trip-tabs button{min-height:42px;border:1px solid #e5eeeb;border-radius:11px;background:#f8fbfa;color:#63777a;font-size:11px;font-weight:800}
+.nav-panel .trip-tabs button.active{border-color:var(--teal);background:#eaf7f3;color:var(--teal2)}
+.nav-panel .order-card{position:relative;display:grid;gap:7px;margin:10px 0;padding:14px;border:1px solid #e5eeeb;border-radius:14px;background:#fff;box-shadow:0 4px 14px #173b3507;min-width:0}
+.nav-panel .order-card .order-status{justify-self:start;max-width:100%;padding:5px 8px;border-radius:20px;background:#eff8f5;color:#287d70;font-size:9px;font-weight:800;overflow-wrap:anywhere}
+.nav-panel .order-card b{font-size:12px;overflow-wrap:anywhere}.nav-panel .order-card p,.nav-panel .order-card small{margin:0;line-height:1.5;overflow-wrap:anywhere}
+.nav-panel .order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}.nav-panel .order-actions button{min-height:40px;padding:9px 12px;border:1px solid #dcebe6;border-radius:10px;background:#f5faf8;color:#247d72;font-size:10px;font-weight:800}
+.nav-panel .order-detail-route{display:grid;gap:8px;margin:12px 0;padding:13px;border:1px solid #e7efec;border-radius:13px;background:#f8fbfa}
+.nav-panel .message-row{width:100%;display:flex;align-items:center;gap:11px;padding:12px;margin:10px 0;border:1px solid #e5eeeb;border-radius:14px;background:#fff;text-align:left;color:var(--ink);min-width:0}
+.nav-panel .message-row>span:nth-child(2){flex:1;min-width:0}.nav-panel .message-row b{font-size:11px;display:block}
+.nav-panel .message-row small{display:block;font-size:9px;color:#879597;margin-top:3px;white-space:normal;line-height:1.4}
+.nav-panel .message-avatar{width:40px;height:40px;flex:none;border-radius:13px;background:#e8f7f3;color:var(--teal2);display:grid;place-items:center;font-weight:900;font-size:18px}
+.nav-panel .support-chat{display:flex;flex-direction:column;min-height:min(62vh,560px);max-height:680px;border:1px solid #e6eeeb;border-radius:16px;overflow:hidden;background:#fbfdfc}
+.nav-panel .support-chat-head{display:flex;align-items:center;gap:9px;padding:11px;border-bottom:1px solid #e8efec;background:#fff}
+.nav-panel .support-chat-head button{width:36px;height:36px;flex:none;border:1px solid #e5eeeb;border-radius:10px;background:#fff;color:#526c6b;font-size:18px}
+.nav-panel .support-chat-head b{font-size:11px;display:block}.nav-panel .support-chat-head small{font-size:9px;color:#879597}
+.nav-panel .support-chat-messages{display:flex;flex:1;flex-direction:column;gap:8px;min-height:180px;max-height:48vh;overflow:auto;padding:12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nav-panel .support-msg{max-width:86%;padding:10px 11px;border-radius:13px;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.nav-panel .support-msg.incoming{align-self:flex-start;background:#fff;border:1px solid #e8efec;border-bottom-left-radius:4px;color:#3d5557}
+.nav-panel .support-msg.outgoing{align-self:flex-end;background:#e7f6f1;border:1px solid #d5eee5;border-bottom-right-radius:4px;color:#245e55}
+.nav-panel .support-chat-compose{display:flex;gap:7px;padding:9px;border-top:1px solid #e8efec;background:#fff}
+.nav-panel .support-chat-compose input{flex:1;min-width:0;height:44px;padding:0 11px;border:1px solid #e3ece8;border-radius:11px;background:#fafcfb;font-size:12px}
+.nav-panel .support-chat-compose button{width:46px;min-width:46px;height:44px;border:0;border-radius:11px;background:var(--teal);color:#fff;font-size:17px}
+.nav-panel .chat-local-note{padding:8px 11px;background:#f3f8f6;color:#849492;font-size:9px;line-height:1.45}
+.nav-panel .service-back{min-height:40px;padding:7px 10px;border:1px solid #e5eeeb;border-radius:10px;background:#fff;color:#53716d;font-size:11px;font-weight:750}
+.nav-panel .checkout-box{min-width:0}.nav-panel .checkout-box label{display:block;margin:12px 0 5px;font-size:10px;font-weight:750;color:#526b6c}
+.nav-panel .checkout-box input,.nav-panel .checkout-box select{display:block;padding:10px 11px;border:1px solid #e1ebe7;border-radius:10px;background:#fff;color:var(--ink)}
+.nav-panel .primary-wide{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation}
+.app-shell.status-active{height:100dvh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.app-shell.status-active .appbar{flex:0 0 56px;height:56px}
+.app-shell.status-active .map-area{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:340px!important;max-height:none!important;position:relative!important;top:auto!important;bottom:auto!important;transform:none!important;z-index:1;overflow:hidden;display:block!important}
+.app-shell.status-active .map-area #map{position:absolute;inset:0;width:100%;height:100%}
+.app-shell.status-active .status-screen.show{position:relative;z-index:2;flex:0 1 230px;min-height:154px;max-height:31vh;height:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:7px 13px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5eeeb;box-shadow:0 -7px 22px #183b3510;-webkit-overflow-scrolling:touch}
+.app-shell.status-active .status-sheet-handle{height:13px;margin:-2px auto 5px}
+.app-shell.status-active .status-top{margin:0 0 6px;gap:7px}.app-shell.status-active .status-top .back{width:30px;height:30px}
+.app-shell.status-active .status-top small{font-size:7px}.app-shell.status-active .status-top b{font-size:10px}
+.app-shell.status-active .status-eta-strip{position:static;display:flex;padding:7px 9px;margin:0 0 8px;border-radius:10px;box-shadow:none;gap:8px;background:#f1f9f6}
+.app-shell.status-active .status-eta-strip small{font-size:7px}.app-shell.status-active .status-eta-strip b{font-size:10px;margin-top:1px}.app-shell.status-active .status-eta-strip .eta-live{font-size:12px}
+.app-shell.status-active .status-title{font-size:13px;margin:2px 0 3px;line-height:1.25}.app-shell.status-active .status-copy{display:none}
+.app-shell.status-active .searching-card{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:2px 10px;min-height:0;padding:8px 10px;text-align:left;border-radius:12px}
+.app-shell.status-active .searching-card .radar{width:44px;height:44px;grid-row:span 3;margin:0}
+.app-shell.status-active .searching-card .radar span{width:25px;height:25px;border-radius:9px;font-size:14px}
+.app-shell.status-active .searching-card b{font-size:10px}.app-shell.status-active .searching-card small{font-size:8px;margin-top:1px}
+.app-shell.status-active .searching-card .dots{justify-content:flex-start;margin-top:3px}.app-shell.status-active .cancel-search{padding:7px;width:auto;font-size:9px}
+.app-shell.status-active .driver-motion-banner{min-height:0;margin:5px 0;padding:7px 9px;gap:8px;border-radius:11px}
+.app-shell.status-active .motion-illustration{width:45px;height:38px;border-radius:10px}.app-shell.status-active .motion-illustration svg{width:39px;height:32px}
+.app-shell.status-active .driver-motion-banner b{font-size:9px}.app-shell.status-active .driver-motion-banner small{font-size:8px;margin-top:2px}
+.app-shell.status-active .trip-route-summary{margin:6px 0;padding:7px 9px}
+.app-shell.status-active .driver-card{margin-top:6px;padding:9px;border-radius:12px}.app-shell.status-active .driver-head{gap:8px}
+.app-shell.status-active .driver-photo{width:36px;height:36px;border-radius:11px}
+.app-shell.status-active .driver-meta{margin-top:7px;padding-top:7px}
+.app-shell.status-active .driver-contact-actions,.app-shell.status-active .trip-utility-actions{gap:6px;margin-top:7px}
+.app-shell.status-active .driver-contact-btn,.app-shell.status-active .trip-utility-actions button{min-height:36px;padding:7px;font-size:9px}
+.app-shell.status-active .timeline{margin:7px 0}.app-shell.status-active .timeline-item{min-height:30px}
+.app-shell.status-active .arrival-card{margin-top:7px;padding:9px}.app-shell.status-active .arrival-card .primary{min-height:38px;padding:8px}
+@media(max-width:600px){.app-shell .nav-panel{min-height:0;padding:16px 14px calc(104px + env(safe-area-inset-bottom))}.app-shell.status-active{padding-bottom:calc(72px + env(safe-area-inset-bottom))}.app-shell.status-active .map-area{min-height:320px!important}.app-shell.status-active .status-screen.show{flex-basis:220px;max-height:32vh;min-height:154px;padding-left:11px;padding-right:11px}.nav-panel .support-chat{min-height:58vh}}
+@media(max-height:680px){.app-shell.status-active .map-area{min-height:250px!important}.app-shell.status-active .status-screen.show{flex-basis:190px;max-height:34vh}}
+@media(min-width:761px){.app-shell.status-active .map-area{min-height:420px!important}.app-shell.status-active .status-screen.show{flex-basis:250px;max-height:30vh}}
+@media(prefers-reduced-motion:reduce){.app-shell.status-active .radar:before,.app-shell.status-active .radar:after,.app-shell.status-active .dots i{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1886,6 +1954,48 @@ document.addEventListener('click',e=>{
  const add=e.target.closest('[data-add]');if(add){const [type,idx]=add.dataset.add.split('|');const coffee=type==='coffee',food=type==='food',grocery=type==='groceries';const lists={coffee:[['Kopi susu gula aren',22000],['Es kopi latte',25000],['Croissant butter',18000],['Matcha latte',27000]],food:[['Mie ayam',28000],['Nasi ayam',32000],['Salad segar',29000],['Kue hari ini',20000]],groceries:[['Susu segar',18000],['Roti tawar',16000],['Buah pilihan',24000],['Kebutuhan rumah',35000]],parcel:[['Paket kecil',12000],['Barang belanja',15000],['Paket hadiah',18000]]};const item=lists[type][Number(idx)];const found=cartItems.find(x=>x.name===item[0]);if(found)found.qty++;else cartItems.push({name:item[0],price:item[1],qty:1});const area=$('cartArea');if(area)area.innerHTML=renderCart();notify(item[0]+' ditambahkan');return;}
  if(e.target.closest('[data-checkout]')){showCheckout();return;}
  if(e.target.closest('[data-place-order]')){placeLocalOrder();return;}
+});
+
+
+/* Functional local navigation panels while server messaging/order APIs are pending. */
+let supportMessages=(()=>{try{const v=JSON.parse(localStorage.getItem('pluits-trans-support-chat')||'[]');return Array.isArray(v)?v:[]}catch(_){return []}})();
+function persistSupportMessages(){try{localStorage.setItem('pluits-trans-support-chat',JSON.stringify(supportMessages))}catch(_){}}
+function renderTrips(tab='ongoing'){
+ const done=o=>/selesai|completed|done/i.test(o.status||'');
+ const rows=localOrders.filter(o=>tab==='done'?done(o):!done(o));
+ const tabs='<div class="trip-tabs"><button class="'+(tab==='ongoing'?'active':'')+'" data-trip-tab="ongoing" aria-pressed="'+(tab==='ongoing')+'">Berjalan</button><button class="'+(tab==='done'?'active':'')+'" data-trip-tab="done" aria-pressed="'+(tab==='done')+'">Selesai</button></div>';
+ const cards=rows.length?rows.map(o=>'<article class="order-card"><span class="order-status">'+esc(o.status||'Menunggu')+'</span><b>'+esc(o.id)+'</b><p>'+((o.items&&o.items.length)||0)+' jenis item · Rp'+Number(o.total||0).toLocaleString('id-ID')+'</p><small>'+esc(o.address||'Detail lokasi belum tersedia')+'</small><div class="order-actions"><button type="button" data-order-detail="'+esc(o.id)+'">Lihat detail</button></div></article>').join(''):'<div class="empty-state"><div class="empty-icon">▤</div><b>'+(tab==='done'?'Belum ada transaksi selesai':'Belum ada transaksi berjalan')+'</b><p>'+(tab==='done'?'Pesanan yang selesai akan tersimpan di sini.':'Pesanan yang dibuat melalui layanan akan muncul di sini.')+'</p><button class="primary-wide" data-nav="quick" style="margin-top:13px">Jelajahi layanan</button></div>';
+ return '<p class="nav-panel-kicker">Aktivitas perjalanan & pesanan</p><h1>Transaksi</h1><p class="panel-description">Buka detail pesanan dan pantau statusnya dari satu tempat.</p>'+tabs+cards;
+}
+function renderOrderDetail(id){
+ const o=localOrders.find(x=>String(x.id)===String(id));if(!o){notify('Detail transaksi tidak ditemukan');showNavPage('trips');return;}
+ const items=(o.items||[]).map(x=>'<div class="panel-row"><span><b>'+esc(x.name||'Item')+'</b><small>'+Number(x.qty||1)+' item</small></span><strong>Rp'+(Number(x.price||0)*Number(x.qty||1)).toLocaleString('id-ID')+'</strong></div>').join('');
+ navPanel.innerHTML='<div class="service-page"><button class="service-back" data-nav="trips">‹ Kembali ke transaksi</button><p class="nav-panel-kicker">Detail transaksi</p><h1>'+esc(o.id)+'</h1><span class="order-status">'+esc(o.status||'Menunggu')+'</span><div class="order-detail-route"><small>ALAMAT / TUJUAN</small><b>'+esc(o.address||'Belum tersedia')+'</b></div><h3 style="font-size:12px;margin:16px 0 5px">Rincian pesanan</h3>'+items+'<div class="panel-row"><b>Total</b><strong>Rp'+Number(o.total||0).toLocaleString('id-ID')+'</strong></div><p class="panel-description" style="margin-top:12px">Riwayat ini tersimpan di perangkat ini. Status pemesanan belum disinkronkan ke server mitra.</p><button class="primary-wide" data-nav="trips">Kembali ke transaksi</button></div>';
+}
+function renderSupportThread(){
+ const bubbles=supportMessages.map(m=>'<div class="support-msg '+(m.from==='user'?'outgoing':'incoming')+'">'+esc(m.text)+'</div>').join('');
+ navPanel.innerHTML='<div class="service-page"><div class="support-chat-head"><button type="button" data-chat-back aria-label="Kembali">‹</button><div><b>PLUITS Support</b><small>Pusat bantuan PLUITS Trans</small></div></div><div class="chat-local-note">Pesan tersimpan di perangkat ini. Pengiriman ke petugas belum aktif.</div><div class="support-chat"><div class="support-chat-messages" id="supportChatMessages">'+(bubbles||'<div class="support-msg incoming">Halo! Ada yang bisa kami bantu terkait perjalanan atau layanan PLUITS Trans?</div>')+'</div><form class="support-chat-compose" id="supportChatForm"><input id="supportChatInput" maxlength="500" autocomplete="off" placeholder="Tulis pesan..." aria-label="Tulis pesan"><button type="submit" aria-label="Kirim pesan">➤</button></form></div></div>';
+ const box=$('supportChatMessages');if(box)box.scrollTop=box.scrollHeight;
+}
+function showNavPage(page){
+ if(page==='profile'){location.href='./profil.html';return;}
+ setPageRoute(page);
+ if(page==='home'){activePage='home';homeScreen.classList.remove('hide');bookingScreen.classList.add('hide');$('statusScreen').classList.remove('show');document.querySelector('.app').classList.remove('booking-active','status-active');navPanel.classList.remove('show');mapArea.style.display='none';setNavActive('home');window.scrollTo({top:0,behavior:'smooth'});return;}
+ if(page==='quick'){showQuick();return;}
+ homeScreen.classList.add('hide');bookingScreen.classList.add('hide');$('statusScreen').classList.remove('show');document.querySelector('.app').classList.remove('booking-active','status-active');mapArea.style.display='none';navPanel.classList.add('show');setNavActive(page);activePage=page;
+ if(page==='trips')navPanel.innerHTML=renderTrips('ongoing');
+ else if(page==='messages')navPanel.innerHTML='<p class="nav-panel-kicker">Komunikasi</p><h1>Pesan</h1><p class="panel-description">Percakapan bantuan dan pesan layanan ditampilkan di sini.</p><button class="message-row" type="button" data-chat-open="support"><span class="message-avatar">p</span><span><b>PLUITS Support</b><small>'+(supportMessages.length?esc(supportMessages[supportMessages.length-1].text):'Tanyakan bantuan tentang perjalanan dan layanan')+'</small></span><span>›</span></button><p class="chat-local-note">Riwayat percakapan tersimpan pada perangkat ini selama backend pesan belum terhubung.</p>';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+ const detail=e.target.closest('[data-order-detail]');if(detail){renderOrderDetail(detail.dataset.orderDetail);return;}
+ const chatOpen=e.target.closest('[data-chat-open]');if(chatOpen){renderSupportThread();return;}
+ if(e.target.closest('[data-chat-back]')){showNavPage('messages');return;}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='supportChatForm')return;
+ e.preventDefault();const input=$('supportChatInput'),value=input&&input.value.trim();if(!value)return;
+ supportMessages.push({from:'user',text:value,at:new Date().toISOString()});persistSupportMessages();renderSupportThread();
 });
 
 function restoreRoute(){const route=decodeURIComponent(location.hash.slice(1));if(route==='motorbike')goRide('ride',false);else if(route==='car')goRide('car',false);else if(route==='quick')showQuick();else if(route==='stories')showStories();else if(['trips','messages','profile'].includes(route))showNavPage(route);else if(['food','coffee','groceries'].includes(route))renderStore(route);else if(['courier','parcel'].includes(route))renderDelivery(route);else if(['tickets','travel'].includes(route))renderDiscover(route);else if(route.startsWith('story-'))showStory(route.slice(6));else showNavPage('home');}
