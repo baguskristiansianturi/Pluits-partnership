@@ -1250,14 +1250,10 @@ $('toggleTripMap').addEventListener('click',()=>{const show=mapArea.style.displa
 $('pickupSave').addEventListener('click',()=>savePoint('pickup'));$('destinationSave').addEventListener('click',()=>savePoint('destination'));$('mapPickDone').addEventListener('click',()=>{finishMapPick();notify('Pemilihan lokasi selesai')});
 function addMapBuildings(){
  if(!map||!map.isStyleLoaded()||map.getLayer('pluits-building-detail'))return;
- const layers=map.getStyle().layers||[];
- const building=layers.find(layer=>layer['source-layer']==='building'&&layer.source);
+ const layers=map.getStyle().layers||[],building=layers.find(layer=>layer['source-layer']==='building'&&layer.source);
  if(!building)return;
  const firstSymbol=layers.find(layer=>layer.type==='symbol');
- try{
-  map.addLayer({id:'pluits-building-detail',type:'fill-extrusion',source:building.source,'source-layer':'building',minzoom:15.5,
-   paint:{'fill-extrusion-color':'#cbd8d2','fill-extrusion-height':['coalesce',['get','render_height'],['get','height'],5],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':0.62}},firstSymbol&&firstSymbol.id);
- }catch(error){console.warn('Building detail layer unavailable; using base map building labels.',error)}
+ try{map.addLayer({id:'pluits-building-detail',type:'fill',source:building.source,'source-layer':'building',minzoom:15.5,paint:{'fill-color':'#d8e2dc','fill-opacity':0.34,'fill-outline-color':'#aabbb2'}},firstSymbol&&firstSymbol.id)}catch(error){console.warn('Building detail layer unavailable; using base map building labels.',error)}
 }
 
 let nearbyDriverMarkers=[],nearbyDriverBases=[],nearbyRadiusKm=1.5,nearbyAnimation=null;
@@ -1311,7 +1307,7 @@ let routeRequestSequence=0;async function calculateRoute(){if(!coords.pickup||!c
 function updatePriceSummary(){const amount=priceFor(vehicle,routeKm||0);$('priceSummary').classList.toggle('show',routeKm>0);$('selectedFare').textContent=money(amount);const mins=Math.max(3,Math.round(routeDuration*(selectedKind()==='motor'?.82:1)));$('selectedEta').innerHTML='Estimasi waktu<br><b>'+mins+' menit</b>';updateContinue()}
 document.querySelectorAll('.vehicle').forEach(b=>b.addEventListener('click',()=>{vehicle=b.dataset.vehicle;document.querySelectorAll('.vehicle').forEach(x=>x.classList.toggle('active',x===b));$('genderBlock').style.display=selectedKind()==='motor'?'block':'none';updatePriceSummary()}));
 document.querySelectorAll('.gender-option').forEach(b=>b.addEventListener('click',()=>{gender=b.dataset.gender;document.querySelectorAll('.gender-option').forEach(x=>x.classList.toggle('active',x===b));$('genderNote').style.display=gender==='perempuan'?'block':'none';updateContinue()}));
-function showGpsAccuracy(p,accuracy){if(!map||!map.isStyleLoaded())return;const radius=Math.max(8,Math.min(Number(accuracy)||25,250)),feature={type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{radius}};if(!map.getSource('pluits-gps-accuracy'))map.addSource('pluits-gps-accuracy',{type:'geojson',data:feature});else map.getSource('pluits-gps-accuracy').setData(feature);if(!map.getLayer('pluits-gps-accuracy-fill'))map.addLayer({id:'pluits-gps-accuracy-fill',type:'circle',source:'pluits-gps-accuracy',paint:{'circle-radius':['interpolate',['linear'],['zoom'],14,['*',['get','radius'],0.12],18,['*',['get','radius'],1.9],20,['*',['get','radius'],7.6]],'circle-color':'#079b8e','circle-opacity':0.12,'circle-stroke-color':'#079b8e','circle-stroke-width':1.5,'circle-stroke-opacity':0.55}});}
+function showGpsAccuracy(p,accuracy){if(!map||!map.isStyleLoaded())return;const radius=Math.max(8,Math.min(Number(accuracy)||25,250)),feature=circleFeature(p,radius/1000);if(!map.getSource('pluits-gps-accuracy'))map.addSource('pluits-gps-accuracy',{type:'geojson',data:feature});else map.getSource('pluits-gps-accuracy').setData(feature);if(!map.getLayer('pluits-gps-accuracy-fill')){map.addLayer({id:'pluits-gps-accuracy-fill',type:'fill',source:'pluits-gps-accuracy',paint:{'fill-color':'#079b8e','fill-opacity':0.12}});map.addLayer({id:'pluits-gps-accuracy-line',type:'line',source:'pluits-gps-accuracy',paint:{'line-color':'#079b8e','line-width':1.5,'line-opacity':0.65}})}}
 function locate(silent=false){
  if(!navigator.geolocation){if(!silent)notify('Perangkat tidak mendukung lokasi');return Promise.resolve(false)}
  const button=$('locate');button.textContent='…';
