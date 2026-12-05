@@ -1181,6 +1181,60 @@ body.keyboard-open .bottom-nav{display:none!important}
 .app-shell.trip-flow-visible.trip-chat-open #driverStage .driver-chat-compose{position:sticky;bottom:0;padding:10px!important;background:#fff}
 .app-shell.trip-flow-visible.trip-chat-open .status-screen.show{max-height:calc(100dvh - 116px - env(safe-area-inset-bottom))!important}
 </style>
+
+<style id="map-first-live-trip-layout">
+/* Live trip: keep the moving map as the main screen; status is a compact, reversible bottom sheet. */
+.app-shell.status-active{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding-bottom:0!important;display:flex!important;flex-direction:column!important}
+.app-shell.status-active .appbar{flex:0 0 54px!important;height:54px!important;min-height:54px!important}
+.app-shell.status-active .map-area{position:relative!important;inset:auto!important;transform:none!important;display:block!important;flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:44vh!important;max-height:none!important;overflow:hidden!important;z-index:1!important}
+.app-shell.status-active .map-area #map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.app-shell.trip-flow-visible.status-active .status-screen.show{position:absolute!important;left:10px!important;right:10px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;height:auto!important;min-height:0!important;max-height:min(39vh,310px)!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:40!important;padding:9px 12px calc(12px + env(safe-area-inset-bottom))!important;border:1px solid #e2ece8!important;border-radius:18px!important;background:#fffffff5!important;backdrop-filter:blur(14px)!important;box-shadow:0 8px 32px #173b3530!important;transition:max-height .22s ease,transform .22s ease!important}
+.app-shell.trip-flow-visible.status-active.status-sheet-collapsed .status-screen.show{max-height:min(27vh,220px)!important}
+.app-shell.trip-flow-visible.status-active .status-sheet-handle{height:13px!important;margin:-3px auto 7px!important;display:flex!important;justify-content:center!important;align-items:center!important;cursor:ns-resize!important}
+.app-shell.trip-flow-visible.status-active .status-sheet-handle span{width:38px!important;height:4px!important;border-radius:9px!important;background:#b9c9c4!important}
+.app-shell.trip-flow-visible.status-active .status-top{margin:0 0 7px!important;gap:7px!important}
+.app-shell.trip-flow-visible.status-active .status-top .back{width:27px!important;height:27px!important}
+.app-shell.trip-flow-visible.status-active .status-top small{font-size:7px!important}
+.app-shell.trip-flow-visible.status-active .status-top b{font-size:10px!important}
+.app-shell.trip-flow-visible.status-active .status-eta-strip{position:relative!important;top:auto!important;margin:0 0 7px!important;padding:7px 9px!important;border-radius:10px!important}
+.app-shell.trip-flow-visible.status-active .status-eta-strip small{font-size:7px!important}
+.app-shell.trip-flow-visible.status-active .status-eta-strip b{font-size:10px!important;margin-top:1px!important}
+.app-shell.trip-flow-visible.status-active .status-eta-strip .eta-live{font-size:12px!important}
+.app-shell.trip-flow-visible.status-active .status-title{font-size:13px!important;margin:0 0 3px!important}
+.app-shell.trip-flow-visible.status-active .status-copy{font-size:9px!important;line-height:1.35!important;margin:0 0 7px!important}
+.app-shell.trip-flow-visible.status-active .searching-card{min-height:0!important;padding:9px!important;display:grid!important;grid-template-columns:42px 1fr;align-items:center;gap:0 9px;text-align:left!important;border-radius:11px!important}
+.app-shell.trip-flow-visible.status-active .searching-card .radar{grid-row:span 2;width:38px!important;height:38px!important;margin:0!important}
+.app-shell.trip-flow-visible.status-active .searching-card .radar span{width:20px!important;height:20px!important;border-radius:7px!important;font-size:12px!important}
+.app-shell.trip-flow-visible.status-active .searching-card b{font-size:9px!important}
+.app-shell.trip-flow-visible.status-active .searching-card small{font-size:8px!important;margin-top:2px!important}
+.app-shell.trip-flow-visible.status-active .searching-card .dots{display:none!important}
+.app-shell.trip-flow-visible.status-active .cancel-search{padding:5px!important;margin:0!important;font-size:8px!important}
+.app-shell.trip-flow-visible.status-active .driver-motion-banner,
+.app-shell.trip-flow-visible.status-active .trip-route-summary,
+.app-shell.trip-flow-visible.status-active .timeline,
+.app-shell.trip-flow-visible.status-active .driver-contact-note{display:none!important}
+.app-shell.trip-flow-visible.status-active .driver-card{display:block!important;margin:0!important;padding:8px 9px!important;border-radius:12px!important;box-shadow:none!important}
+.app-shell.trip-flow-visible.status-active .driver-head{gap:8px!important}
+.app-shell.trip-flow-visible.status-active .driver-photo{width:38px!important;height:38px!important;border-radius:11px!important;overflow:hidden!important}
+.app-shell.trip-flow-visible.status-active .driver-photo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important}
+.app-shell.trip-flow-visible.status-active .driver-info b{font-size:11px!important}
+.app-shell.trip-flow-visible.status-active .driver-info small{font-size:8px!important}
+.app-shell.trip-flow-visible.status-active .driver-meta{margin-top:6px!important;padding-top:6px!important}
+.app-shell.trip-flow-visible.status-active .driver-meta small{font-size:7px!important}
+.app-shell.trip-flow-visible.status-active .driver-meta b{font-size:9px!important;margin-top:1px!important}
+.app-shell.trip-flow-visible.status-active .driver-contact-actions{margin-top:7px!important;gap:7px!important}
+.app-shell.trip-flow-visible.status-active .driver-contact-btn{min-height:30px!important;padding:6px 8px!important;font-size:9px!important}
+.app-shell.trip-flow-visible.status-active .driver-near-card{margin:6px 0 0!important;padding:7px 8px!important}
+.app-shell.trip-flow-visible.status-active .arrival-card.show{display:block!important;margin:6px 0 0!important;padding:10px!important;border-radius:12px!important;box-shadow:none!important}
+.app-shell.trip-flow-visible.status-active .arrival-card b{font-size:11px!important}
+.app-shell.trip-flow-visible.status-active .arrival-card p{font-size:8px!important;margin:3px 0 0!important}
+.app-shell.trip-flow-visible.status-active .arrival-card .primary{padding:10px!important;margin-top:8px!important;font-size:10px!important}
+.app-shell.trip-flow-visible.status-active.trip-chat-open .status-screen.show{max-height:min(52vh,430px)!important}
+.app-shell.trip-flow-visible.status-active.trip-chat-open .driver-chat-panel.open{display:flex!important;max-height:230px!important}
+.app-shell.status-active .map-top-pill{top:10px!important;left:10px!important}
+.app-shell.status-active .map-eta{top:10px!important;right:10px!important}
+@media(min-width:761px){.app-shell.status-active .map-area{min-height:48vh!important}.app-shell.trip-flow-visible.status-active .status-screen.show{max-width:440px!important;left:50%!important;right:auto!important;width:min(calc(100% - 24px),440px)!important;transform:translateX(-50%)!important}}
+</style>
 </head>
 <body>
 <div class="app app-shell">
@@ -1465,7 +1519,7 @@ function locate(silent=false){
 $('locate').addEventListener('click',locate);
 function updateStatusTimeline(stage){$('stepRoad').classList.toggle('done',stage>=1);$('stepNear').classList.toggle('done',stage>=2);$('stepAlmost').classList.toggle('done',stage>=3);$('stepArrived').classList.toggle('done',stage>=4)}
 
-function setTripVisualStage(stage){const shell=document.querySelector('.app-shell');shell.classList.add('trip-flow-visible','status-active');shell.classList.remove('status-sheet-collapsed');shell.classList.add('status-sheet-expanded');['searching','assigned','near','almost','arrived','riding','completed'].forEach(s=>shell.classList.toggle('trip-stage-'+s,s===stage));const pickup=$('ridePickupLabel'),destination=$('rideDestinationLabel');if(pickup)pickup.textContent=$('pickup').value.trim()||'Lokasi penjemputan';if(destination)destination.textContent=$('destination').value.trim()||'Tujuan perjalanan';if(map){requestAnimationFrame(()=>{map.resize();map.triggerRepaint()})}}
+function setTripVisualStage(stage){const shell=document.querySelector('.app-shell');shell.classList.add('trip-flow-visible','status-active');const compact=['assigned','near','almost','riding','completed'].includes(stage);shell.classList.toggle('status-sheet-collapsed',compact);shell.classList.toggle('status-sheet-expanded',!compact);['searching','assigned','near','almost','arrived','riding','completed'].forEach(s=>shell.classList.toggle('trip-stage-'+s,s===stage));const pickup=$('ridePickupLabel'),destination=$('rideDestinationLabel');if(pickup)pickup.textContent=$('pickup').value.trim()||'Lokasi penjemputan';if(destination)destination.textContent=$('destination').value.trim()||'Tujuan perjalanan';if(map){requestAnimationFrame(()=>{map.resize();map.triggerRepaint()})}}
 function showStatus(){
  document.querySelector('.app-shell').classList.remove('status-sheet-collapsed','status-sheet-expanded');document.querySelector('.app').classList.remove('booking-active');mapArea.style.display='block';map && map.resize();document.querySelector('.app').classList.add('status-active');tripState='searching';setTripVisualStage('searching');activeTripRecord={id:'PT-'+String(Date.now()).slice(-6),items:[{name:selectedVehicleName(),qty:1}],total:0,address:$('destination').value.trim(),pickup:$('pickup').value.trim(),status:'Berlangsung',type:'motorbike'};reviewRating=0;reviewTags=new Set();$('tripReview').style.display='none';$('reviewText').value='';document.querySelectorAll('[data-rating]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});document.querySelectorAll('[data-review-tag]').forEach(b=>b.classList.remove('active'));$('submitTripReview').disabled=true;driverNearNotified=false;driverAlmostNotified=false;$('statusEtaLabel').textContent='Waktu pencarian';$('statusEtaMessage').textContent='Sedang mencari driver';$('statusEtaValue').textContent='0:00';$('bookingScreen').classList.add('hide');$('statusScreen').classList.add('show');$('searchStage').style.display='block';$('driverStage').style.display='none';$('statusEyebrow').textContent='Mencari pengemudi';$('mapCaption').textContent='Mencari driver di sekitar titik jemput';mapMode=null;setNearbyRadius(2);refreshNearbyAroundPickup();map.resize();$('mapLoading').style.display='none';map.easeTo({center:[coords.pickup.lng,coords.pickup.lat],zoom:14.5,duration:650});$('mapEta').classList.add('show');$('mapEtaValue').textContent='3–5 mnt';if(routeGeometry&&routeGeometry.length>1)drawDestinationRoute(routeGeometry);$('mapHint').classList.remove('show');let n=0;const msgs=[['Menghubungi driver di sekitar Anda','Memeriksa pengemudi yang tersedia…'],['Mencocokkan jenis kendaraan','Mencari driver yang sesuai dengan pilihanmu…'],['Menunggu konfirmasi pengemudi','Sebentar lagi kami memberi kabar…']];$('searchMessage').textContent=msgs[0][0];$('searchSub').textContent=msgs[0][1];tripTimer=setInterval(()=>{n++;const m=msgs[Math.min(n,msgs.length-1)];$('searchMessage').textContent=m[0];$('searchSub').textContent=m[1];const sec=Math.floor((Date.now()-searchStartedAt)/1000);$('statusEtaValue').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);driverTimer=setTimeout(assignDriver,6000)}
 async function assignDriver(){
@@ -1776,7 +1830,7 @@ if(homePrompt){setInterval(()=>{homePrompt.style.opacity="0";setTimeout(()=>{hom
 (function(){
  const handle=$('statusSheetHandle'),app=document.querySelector('.app-shell');if(!handle||!app)return;
  let y0=0,y1=0,drag=false,moved=false;
- const setState=expanded=>{if(app.classList.contains('trip-flow-visible')&&app.classList.contains('status-active'))expanded=true;app.classList.toggle('status-sheet-expanded',expanded);app.classList.toggle('status-sheet-collapsed',!expanded);setTimeout(()=>{if(map){map.resize();map.triggerRepaint()}},100)};
+ const setState=expanded=>{app.classList.toggle('status-sheet-expanded',expanded);app.classList.toggle('status-sheet-collapsed',!expanded);setTimeout(()=>{if(map){map.resize();map.triggerRepaint()}},100)};
  handle.addEventListener('pointerdown',e=>{drag=true;moved=false;y0=y1=e.clientY;try{handle.setPointerCapture(e.pointerId)}catch(_){};});
  handle.addEventListener('pointermove',e=>{if(drag){y1=e.clientY;if(Math.abs(y1-y0)>8)moved=true}});
  const finish=()=>{if(!drag)return;drag=false;const delta=y1-y0;if(moved&&Math.abs(delta)>18)setState(delta<0)};
