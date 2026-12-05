@@ -1012,7 +1012,7 @@ body.keyboard-open .bottom-nav{display:none!important}
 .map-pick-done{display:none}
 /* The selected location uses the actual draggable MapLibre marker, not a decorative fixed pin. */
 .map-center-pin,.map-pick-panel{display:none}
-.app-shell.map-picking .map-center-pin{display:none!important;/* legacy decorative marker disabled */display:block;position:absolute;left:50%;top:50%;z-index:1012;width:34px;height:46px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 4px 5px #183b3540)}
+.app-shell.map-picking .map-center-pin{display:none!important}
 .app-shell.map-picking .map-center-pin:before{content:"";position:absolute;left:3px;top:0;width:28px;height:28px;border:3px solid #fff;border-radius:50%;background:#079b8e;box-shadow:0 2px 7px #173b3530}
 .app-shell.map-picking .map-center-pin:after{content:"";position:absolute;left:13px;top:24px;width:8px;height:22px;background:#079b8e;clip-path:polygon(0 0,100% 0,50% 100%)}
 .app-shell.map-picking .map-center-pin span{position:absolute;z-index:1;left:12px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff}
@@ -1169,10 +1169,8 @@ let searchSequence=0;const placeSearchCache=new Map();
 function normalizeNominatim(rows){return rows.map(x=>{const a=x.address||{},name=x.name||x.namedetails?.name||a.amenity||a.shop||a.building||a.tourism||a.leisure||a.office||a.road||'Lokasi';return {geometry:{coordinates:[Number(x.lon),Number(x.lat)]},properties:{name,street:a.road||a.pedestrian||a.residential,housenumber:a.house_number,district:a.neighbourhood||a.quarter||a.suburb||a.city_district,suburb:a.suburb,city:a.city||a.town||a.village||a.municipality||a.county,state:a.state,country:a.country,postcode:a.postcode,osm_key:x.class,osm_value:x.type}}}).filter(x=>Number.isFinite(x.geometry.coordinates[0])&&Number.isFinite(x.geometry.coordinates[1]))}
 function resultDistance(feature,bias){const c=feature.geometry && feature.geometry.coordinates||[];if(c.length<2)return Number.MAX_SAFE_INTEGER;return haversine({lng:bias.lng,lat:bias.lat},{lng:Number(c[0]),lat:Number(c[1])})}
 function localIndonesiaResults(features,bias){
- const maxPickupDistanceKm=60;
  return (features||[]).filter(f=>{const country=String(f.properties&&f.properties.country||'').toLowerCase();return !country||country==='indonesia'})
   .map(f=>({...f,__distanceKm:resultDistance(f,bias)}))
-  .filter(f=>activeField!=='pickup'||f.__distanceKm<=maxPickupDistanceKm)
   .sort((a,b)=>a.__distanceKm-b.__distanceKm)
 }
 async function photonSearch(query,bias,signal){
