@@ -1101,6 +1101,64 @@ body.keyboard-open .bottom-nav{display:none!important}
 }
 </style>
 
+<style id="trip-flow-visibility-fix">
+/* Trip screens must remain visible; the booking sheet's collapsed state must never hide the active journey. */
+.app-shell.trip-flow-visible.status-active .status-screen.show{
+ display:block!important;position:absolute!important;left:0!important;right:0!important;top:auto!important;
+ bottom:calc(62px + env(safe-area-inset-bottom))!important;transform:none!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ max-height:calc(100dvh - 128px - env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overflow-x:hidden!important;z-index:90!important;
+ padding:12px 14px calc(24px + env(safe-area-inset-bottom))!important;
+ background:#fff!important;border-radius:20px 20px 0 0!important;
+ box-shadow:0 -8px 30px rgba(23,59,53,.16)!important;
+}
+.app-shell.trip-flow-visible.status-active.status-sheet-collapsed .status-screen.show{
+ height:auto!important;max-height:calc(100dvh - 128px - env(safe-area-inset-bottom))!important;overflow-y:auto!important;
+}
+.app-shell.trip-flow-visible.status-active .status-screen.show #searchStage,
+.app-shell.trip-flow-visible.status-active .status-screen.show #driverStage{width:100%!important;max-width:none!important;min-height:0!important}
+.app-shell.trip-flow-visible.trip-stage-searching #searchStage{display:block!important}
+.app-shell.trip-flow-visible.trip-stage-searching #driverStage{display:none!important}
+.app-shell.trip-flow-visible.trip-stage-assigned #searchStage,
+.app-shell.trip-flow-visible.trip-stage-near #searchStage,
+.app-shell.trip-flow-visible.trip-stage-almost #searchStage,
+.app-shell.trip-flow-visible.trip-stage-arrived #searchStage,
+.app-shell.trip-flow-visible.trip-stage-riding #searchStage,
+.app-shell.trip-flow-visible.trip-stage-completed #searchStage{display:none!important}
+.app-shell.trip-flow-visible.trip-stage-assigned #driverStage,
+.app-shell.trip-flow-visible.trip-stage-near #driverStage,
+.app-shell.trip-flow-visible.trip-stage-almost #driverStage,
+.app-shell.trip-flow-visible.trip-stage-arrived #driverStage,
+.app-shell.trip-flow-visible.trip-stage-riding #driverStage,
+.app-shell.trip-flow-visible.trip-stage-completed #driverStage{display:block!important}
+.app-shell.trip-flow-visible .driver-card.show{display:block!important;visibility:visible!important;opacity:1!important}
+.app-shell.trip-flow-visible .driver-contact-actions{display:flex!important;visibility:visible!important}
+.app-shell.trip-flow-visible .driver-contact-btn{display:flex!important;visibility:visible!important;min-height:42px!important;align-items:center!important;justify-content:center!important}
+.app-shell.trip-flow-visible .driver-chat-panel.open{display:block!important;visibility:visible!important}
+.app-shell.trip-flow-visible .radar{display:grid!important;visibility:visible!important;opacity:1!important}
+.app-shell.trip-flow-visible.trip-stage-searching .searching-card{display:flex!important;visibility:visible!important;min-height:180px!important}
+.app-shell.trip-flow-visible.trip-stage-searching .radar{width:116px!important;height:116px!important;margin:4px auto 12px!important}
+.app-shell.trip-flow-visible.trip-stage-searching .radar:before,
+.app-shell.trip-flow-visible.trip-stage-searching .radar:after{animation:pulse 1.8s ease-out infinite!important}
+.app-shell.trip-flow-visible.trip-stage-assigned .driver-card,
+.app-shell.trip-flow-visible.trip-stage-near .driver-card,
+.app-shell.trip-flow-visible.trip-stage-almost .driver-card{padding:15px!important;border-radius:18px!important}
+.app-shell.trip-flow-visible .driver-photo{width:60px!important;height:60px!important;overflow:hidden!important}
+.app-shell.trip-flow-visible .driver-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit!important}
+.app-shell.trip-flow-visible.trip-stage-riding .trip-route-summary{display:block!important}
+.app-shell.trip-flow-visible.trip-stage-arrived .arrival-card.show{display:block!important}
+.app-shell.trip-flow-visible.trip-stage-completed .trip-review{display:block!important}
+@media(max-width:760px){
+ .app-shell.trip-flow-visible.status-active .map-area{z-index:1!important}
+ .app-shell.trip-flow-visible.status-active .status-screen.show{max-height:calc(100dvh - 116px - env(safe-area-inset-bottom))!important}
+ .app-shell.trip-flow-visible.status-active .status-sheet-handle{display:flex!important}
+ .app-shell.trip-flow-visible.status-active .status-screen.show .status-top{position:sticky;top:-12px;z-index:8;background:#fff;padding:7px 0 9px}
+}
+@media(min-width:761px){
+ .app-shell.trip-flow-visible.status-active .status-screen.show{left:auto!important;right:18px!important;bottom:74px!important;width:min(480px,calc(100% - 36px))!important;max-height:calc(100dvh - 150px)!important;transform:none!important}
+}
+</style>
 </head>
 <body>
 <div class="app app-shell">
@@ -1385,7 +1443,7 @@ function locate(silent=false){
 $('locate').addEventListener('click',locate);
 function updateStatusTimeline(stage){$('stepRoad').classList.toggle('done',stage>=1);$('stepNear').classList.toggle('done',stage>=2);$('stepAlmost').classList.toggle('done',stage>=3);$('stepArrived').classList.toggle('done',stage>=4)}
 
-function setTripVisualStage(stage){const shell=document.querySelector('.app-shell');['searching','assigned','near','almost','arrived','riding','completed'].forEach(s=>shell.classList.toggle('trip-stage-'+s,s===stage));const pickup=$('ridePickupLabel'),destination=$('rideDestinationLabel');if(pickup)pickup.textContent=$('pickup').value.trim()||'Lokasi penjemputan';if(destination)destination.textContent=$('destination').value.trim()||'Tujuan perjalanan';if(map){requestAnimationFrame(()=>{map.resize();map.triggerRepaint()})}}
+function setTripVisualStage(stage){const shell=document.querySelector('.app-shell');shell.classList.add('trip-flow-visible','status-active');shell.classList.remove('status-sheet-collapsed');shell.classList.add('status-sheet-expanded');['searching','assigned','near','almost','arrived','riding','completed'].forEach(s=>shell.classList.toggle('trip-stage-'+s,s===stage));const pickup=$('ridePickupLabel'),destination=$('rideDestinationLabel');if(pickup)pickup.textContent=$('pickup').value.trim()||'Lokasi penjemputan';if(destination)destination.textContent=$('destination').value.trim()||'Tujuan perjalanan';if(map){requestAnimationFrame(()=>{map.resize();map.triggerRepaint()})}}
 function showStatus(){
  document.querySelector('.app-shell').classList.remove('status-sheet-collapsed','status-sheet-expanded');document.querySelector('.app').classList.remove('booking-active');mapArea.style.display='block';map && map.resize();document.querySelector('.app').classList.add('status-active');tripState='searching';setTripVisualStage('searching');activeTripRecord={id:'PT-'+String(Date.now()).slice(-6),items:[{name:selectedVehicleName(),qty:1}],total:0,address:$('destination').value.trim(),pickup:$('pickup').value.trim(),status:'Berlangsung',type:'motorbike'};reviewRating=0;reviewTags=new Set();$('tripReview').style.display='none';$('reviewText').value='';document.querySelectorAll('[data-rating]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});document.querySelectorAll('[data-review-tag]').forEach(b=>b.classList.remove('active'));$('submitTripReview').disabled=true;driverNearNotified=false;driverAlmostNotified=false;$('statusEtaLabel').textContent='Waktu pencarian';$('statusEtaMessage').textContent='Sedang mencari driver';$('statusEtaValue').textContent='0:00';$('bookingScreen').classList.add('hide');$('statusScreen').classList.add('show');$('searchStage').style.display='block';$('driverStage').style.display='none';$('statusEyebrow').textContent='Mencari pengemudi';$('mapCaption').textContent='Mencari driver di sekitar titik jemput';mapMode=null;setNearbyRadius(2);refreshNearbyAroundPickup();map.resize();$('mapLoading').style.display='none';map.easeTo({center:[coords.pickup.lng,coords.pickup.lat],zoom:14.5,duration:650});$('mapEta').classList.add('show');$('mapEtaValue').textContent='3–5 mnt';if(routeGeometry&&routeGeometry.length>1)drawDestinationRoute(routeGeometry);$('mapHint').classList.remove('show');let n=0;const msgs=[['Menghubungi driver di sekitar Anda','Memeriksa pengemudi yang tersedia…'],['Mencocokkan jenis kendaraan','Mencari driver yang sesuai dengan pilihanmu…'],['Menunggu konfirmasi pengemudi','Sebentar lagi kami memberi kabar…']];$('searchMessage').textContent=msgs[0][0];$('searchSub').textContent=msgs[0][1];tripTimer=setInterval(()=>{n++;const m=msgs[Math.min(n,msgs.length-1)];$('searchMessage').textContent=m[0];$('searchSub').textContent=m[1];const sec=Math.floor((Date.now()-searchStartedAt)/1000);$('statusEtaValue').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);driverTimer=setTimeout(assignDriver,6000)}
 async function assignDriver(){
@@ -1526,7 +1584,7 @@ $('arrivalCard').classList.add('show');$('mapCaption').textContent='Driver sudah
 map.easeTo({center:[coords.pickup.lng,coords.pickup.lat],zoom:17,bearing:0,pitch:0,duration:850});
 $('cancelSearch').style.display='none';notify('Driver sudah tiba. Silakan mulai perjalanan jika sudah siap.')
 }
-function cancelTrip(){if(['assigned','arrived','riding'].includes(tripState)){notify('Pesanan sudah dikunci karena driver telah berangkat. Hubungi driver melalui chat untuk koordinasi.');return}clearTimeout(pickupBoardingTimer);rideStarting=false;document.querySelector('.app').classList.remove('status-active');$('mapEta').classList.remove('show');clearInterval(tripTimer);clearTimeout(driverTimer);if(driverAnimationFrame)cancelAnimationFrame(driverAnimationFrame);driverAnimationFrame=null;driverNearNotified=false;$('driverNearCard').classList.remove('show');tripState='booking';document.querySelector('.app-shell').classList.remove('trip-stage-searching','trip-stage-assigned','trip-stage-near','trip-stage-almost','trip-stage-arrived','trip-stage-riding','trip-stage-completed');if(markers.driver){markers.driver.remove();markers.driver=null}['driver-route-progress-line','driver-route-remaining-line','driver-route-glow-line','driver-route-traffic-line','ride-route-line','ride-route-progress-line','ride-route-traffic-line','destination-route-casing-line','destination-route-line'].forEach(id=>{if(map && map.getLayer(id))map.removeLayer(id)});['driver-route','driver-route-progress','driver-route-traffic','ride-route','ride-route-progress','ride-route-traffic','destination-route'].forEach(id=>{if(map && map.getSource(id))map.removeSource(id)});$('statusScreen').classList.remove('show');$('bookingScreen').classList.remove('hide');document.querySelector('.app').classList.add('booking-active');$('cancelSearch').style.display='block';map.easeTo({center:[bali.lng,bali.lat],zoom:13});$('mapCaption').textContent='Peta lokasi perjalanan'}
+function cancelTrip(){if(['assigned','arrived','riding'].includes(tripState)){notify('Pesanan sudah dikunci karena driver telah berangkat. Hubungi driver melalui chat untuk koordinasi.');return}clearTimeout(pickupBoardingTimer);rideStarting=false;document.querySelector('.app').classList.remove('status-active');$('mapEta').classList.remove('show');clearInterval(tripTimer);clearTimeout(driverTimer);if(driverAnimationFrame)cancelAnimationFrame(driverAnimationFrame);driverAnimationFrame=null;driverNearNotified=false;$('driverNearCard').classList.remove('show');tripState='booking';document.querySelector('.app-shell').classList.remove('trip-flow-visible','status-sheet-expanded','trip-stage-searching','trip-stage-assigned','trip-stage-near','trip-stage-almost','trip-stage-arrived','trip-stage-riding','trip-stage-completed');if(markers.driver){markers.driver.remove();markers.driver=null}['driver-route-progress-line','driver-route-remaining-line','driver-route-glow-line','driver-route-traffic-line','ride-route-line','ride-route-progress-line','ride-route-traffic-line','destination-route-casing-line','destination-route-line'].forEach(id=>{if(map && map.getLayer(id))map.removeLayer(id)});['driver-route','driver-route-progress','driver-route-traffic','ride-route','ride-route-progress','ride-route-traffic','destination-route'].forEach(id=>{if(map && map.getSource(id))map.removeSource(id)});$('statusScreen').classList.remove('show');$('bookingScreen').classList.remove('hide');document.querySelector('.app').classList.add('booking-active');$('cancelSearch').style.display='block';map.easeTo({center:[bali.lng,bali.lat],zoom:13});$('mapCaption').textContent='Peta lokasi perjalanan'}
 $('findDriver').addEventListener('click',()=>{if(!$('findDriver').disabled)showStatus()});
 // Tombol mulai perjalanan dibuat ulang saat driver tiba; gunakan delegasi agar tetap aktif.
 document.addEventListener('click',e=>{
@@ -1696,7 +1754,7 @@ if(homePrompt){setInterval(()=>{homePrompt.style.opacity="0";setTimeout(()=>{hom
 (function(){
  const handle=$('statusSheetHandle'),app=document.querySelector('.app-shell');if(!handle||!app)return;
  let y0=0,y1=0,drag=false,moved=false;
- const setState=expanded=>{app.classList.toggle('status-sheet-expanded',expanded);app.classList.toggle('status-sheet-collapsed',!expanded);setTimeout(()=>{if(map){map.resize();map.triggerRepaint()}},100)};
+ const setState=expanded=>{if(app.classList.contains('trip-flow-visible')&&app.classList.contains('status-active'))expanded=true;app.classList.toggle('status-sheet-expanded',expanded);app.classList.toggle('status-sheet-collapsed',!expanded);setTimeout(()=>{if(map){map.resize();map.triggerRepaint()}},100)};
  handle.addEventListener('pointerdown',e=>{drag=true;moved=false;y0=y1=e.clientY;try{handle.setPointerCapture(e.pointerId)}catch(_){};});
  handle.addEventListener('pointermove',e=>{if(drag){y1=e.clientY;if(Math.abs(y1-y0)>8)moved=true}});
  const finish=()=>{if(!drag)return;drag=false;const delta=y1-y0;if(moved&&Math.abs(delta)>18)setState(delta<0)};
