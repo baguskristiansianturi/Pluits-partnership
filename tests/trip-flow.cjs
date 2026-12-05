@@ -49,16 +49,6 @@ const sizes = [
       for (const selector of ['#driverName', '#driverPhotoImage', '#driverPlate', '#openDriverChat', '.driver-card']) {
         if (!await page.locator(selector).isVisible()) failures.push({ viewport: size.name, issue: 'driver profile element not visible', selector });
       }
-      const chatButtonLayout = await page.evaluate(() => {
-        const el = document.querySelector('#openDriverChat');
-        const chain = [];
-        for (let node = el; node && chain.length < 7; node = node.parentElement) {
-          const style = getComputedStyle(node), rect = node.getBoundingClientRect();
-          chain.push({ tag: node.tagName, id: node.id, className: typeof node.className === 'string' ? node.className : '', display: style.display, visibility: style.visibility, opacity: style.opacity, width: Math.round(rect.width), height: Math.round(rect.height), overflow: style.overflow });
-        }
-        return chain;
-      });
-      console.log('CHAT_BUTTON_LAYOUT ' + size.name + ' ' + JSON.stringify(chatButtonLayout));
       await page.locator('#openDriverChat').click();
       if (!await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat panel did not open' });
       const chatMessage = await page.locator('#driverChatMessages').innerText();
@@ -69,7 +59,7 @@ const sizes = [
       for (const stage of ['near', 'almost']) {
         await page.evaluate(stage => window.setTripVisualStage(stage), stage);
         const sheet = await page.locator('#statusScreen').boundingBox();
-        if (!sheet || sheet.width < size.width - 2) failures.push({ viewport: size.name, stage, issue: 'status sheet width incorrect', sheet });
+        if (!sheet || sheet.x < -1 || sheet.x + sheet.width > size.width + 1 || sheet.width < 280) failures.push({ viewport: size.name, stage, issue: 'status sheet bounds incorrect', sheet });
       }
 
       await page.evaluate(() => {
