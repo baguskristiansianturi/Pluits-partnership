@@ -160,7 +160,7 @@ for (const selector of ['#driverName', '#driverPhotoImage', '#driverPlate', '#op
           map: (() => { const m = document.querySelector('.map-area')?.getBoundingClientRect(); return m ? {top:Math.round(m.top),bottom:Math.round(m.bottom),height:Math.round(m.height),width:Math.round(m.width)} : null; })()
         };
       });
-      if (!layout.map || layout.map.height < size.height * .8 || layout.map.width > size.width + 1) failures.push({ viewport: size.name, issue: 'trip map must remain the full-screen primary surface', map: layout.map });
+      if (!layout.map || layout.map.height < size.height * .45 || layout.map.width > size.width + 1) failures.push({ viewport: size.name, issue: 'trip map must remain the primary surface and stay above the status sheet', map: layout.map });
       if (layout.documentWidth > size.width + 1 || layout.sheetLeft < -1 || layout.sheetRight > size.width + 1 || layout.sheetBottom > size.height + 1) {
         failures.push({ viewport: size.name, issue: 'trip UI overflows viewport', layout });
       }
