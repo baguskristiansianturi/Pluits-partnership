@@ -36,6 +36,22 @@ const sizes = [
       });
       if (!setup) throw new Error('Trip status screen did not initialize');
 
+      const radarSetup = await page.evaluate(() => {
+        coords.pickup = { lat: -8.65, lng: 115.216 };
+        startDriverSearchRadar();
+        return {
+          helper: typeof startDriverSearchRadar === 'function',
+          sweep: !!pluitsSearchSweep,
+          ring: !!pluitsSearchRing,
+          nearbySignals: pluitsSearchMarkers.length,
+          sweepAnimation: getComputedStyle(pluitsSearchSweep.getElement()).animationName
+        };
+      });
+      if (!radarSetup.helper || !radarSetup.sweep || !radarSetup.ring || radarSetup.nearbySignals !== 5 || radarSetup.sweepAnimation !== 'pluitsSearchSpin') {
+        failures.push({ viewport: size.name, issue: 'live search radar or nearby driver signals missing', radarSetup });
+      }
+      await page.evaluate(() => stopDriverSearchRadar());
+
       const radar = page.locator('#searchStage .radar');
       if (!await radar.isVisible()) failures.push({ viewport: size.name, issue: 'radar is not visible' });
       const radarAnimation = await radar.evaluate(el => getComputedStyle(el, '::before').animationName);
@@ -51,6 +67,8 @@ const sizes = [
       }
       const driverIdentity = await page.evaluate(() => ({ name: document.querySelector('#driverName')?.textContent.trim(), plate: document.querySelector('#driverPlate')?.textContent.trim() }));
       if (driverIdentity.name !== 'I Wayan Sudiarta' || driverIdentity.plate !== 'DK 3627 KZ') failures.push({ viewport: size.name, issue: 'driver identity does not match journey mockup', driverIdentity });
+      const avatarSource = await page.locator('#driverPhotoImage').getAttribute('src');
+      if (!avatarSource || !avatarSource.startsWith('data:image/svg+xml')) failures.push({ viewport: size.name, issue: 'driver profile avatar must not depend on random external photo service', avatarSource });
       console.log('DEBUG driver contact '+JSON.stringify(await page.locator('#openDriverChat').evaluate(el => {const info=node=>{const c=getComputedStyle(node),r=node.getBoundingClientRect();return {tag:node.tagName,id:node.id,cls:node.className,display:c.display,visibility:c.visibility,opacity:c.opacity,overflow:c.overflow,rect:{x:r.x,y:r.y,w:r.width,h:r.height}}};return {button:info(el),actions:info(el.parentElement),card:info(el.closest('.driver-card')),stage:info(el.closest('#driverStage')),screen:info(el.closest('#statusScreen')),app:info(el.closest('.app-shell'))}})));
       await page.locator('#openDriverChat').click();
       if (!await page.locator('#driverChatPanel').isVisible()) failures.push({ viewport: size.name, issue: 'driver chat panel did not open' });
