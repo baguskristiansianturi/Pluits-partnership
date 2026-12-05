@@ -37,15 +37,29 @@ const sizes = [
       if (!setup) throw new Error('Trip status screen did not initialize');
 
       const radarSetup = await page.evaluate(() => {
+        const realMap = map, RealMarker = maplibregl.Marker;
+        class TestMarker {
+          constructor(options) { this.element = options.element; }
+          setLngLat() { return this; }
+          addTo() { return this; }
+          remove() {}
+          getElement() { return this.element; }
+        }
+        maplibregl.Marker = TestMarker;
+        map = { easeTo() {} };
         coords.pickup = { lat: -8.65, lng: 115.216 };
         startDriverSearchRadar();
-        return {
+        const result = {
           helper: typeof startDriverSearchRadar === 'function',
           sweep: !!pluitsSearchSweep,
           ring: !!pluitsSearchRing,
           nearbySignals: pluitsSearchMarkers.length,
-          sweepAnimation: getComputedStyle(pluitsSearchSweep.getElement(), '::before').animationName
+          sweepAnimation: pluitsSearchSweep ? getComputedStyle(pluitsSearchSweep.getElement(), '::before').animationName : ''
         };
+        stopDriverSearchRadar();
+        map = realMap;
+        maplibregl.Marker = RealMarker;
+        return result;
       });
       if (!radarSetup.helper || !radarSetup.sweep || !radarSetup.ring || radarSetup.nearbySignals !== 5 || radarSetup.sweepAnimation !== 'pluitsSearchSpin') {
         failures.push({ viewport: size.name, issue: 'live search radar or nearby driver signals missing', radarSetup });
